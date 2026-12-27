@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Покупки">
 <meta name="theme-color" content="#F6F3EA">
 <title>Наши покупки</title>
-<!-- v1.2.0: новые категории; магазины/аптеки с бренд-значками; списки привязаны к магазинам и перезапускаются; суммы убраны; история = Дата—Магазин. -->
+<!-- v1.2.1: товары со старыми категориями больше не пропадают; миграция дочитывает товары из базы. -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect x='4' y='4' width='88' height='88' rx='24' fill='%231F8A4C'/%3E%3Cg stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M25 40h46l-5 26a9 9 0 0 1-9 8H39a9 9 0 0 1-9-8L25 40z'/%3E%3Cpath d='M36 40l10-17M60 40L50 23'/%3E%3C/g%3E%3Ccircle cx='69' cy='29' r='9' fill='%23E5484D'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -555,8 +555,6 @@ function dateLabel(ts){
   return dt.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
 }
 const vibrate = ms => { try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} };
-
-/* ---------- КАТЕГОРИИ (новые) ---------- */
 const DEFAULT_CATS = [
   {id:'produce',  name:'Овощи и фрукты',      emoji:'🥗', tone:'green'},
   {id:'dairy',    name:'Молочные товары',     emoji:'🥛', tone:'blue'},
@@ -583,7 +581,7 @@ const catShort = c => c.name.length > 14 ? c.name.slice(0,13)+'…' : c.name;
 const TONES = ['amber','blue','green','pink','violet','teal','slate','lime','red','orange','cyan','brown','indigo','magenta'];
 const TONE_BG = {amber:'var(--amber)',blue:'var(--berry)',green:'var(--green)',pink:'var(--pink)',violet:'var(--violet)',teal:'var(--teal)',slate:'var(--slate)',lime:'var(--lime)',red:'var(--tomato)',orange:'var(--orange)',cyan:'var(--cyan)',brown:'var(--brown)',indigo:'var(--indigo)',magenta:'var(--magenta)'};
 const shopOrder = () => { const ids = CATS.map(c=>c.id); const pref=['produce','bread','meat','fish','dairy','eggs']; return [...pref.filter(p=>ids.includes(p)), ...ids.filter(i=>!pref.includes(i))]; };
-const EMOJI_CAT = ['🥗','','🥚','','🐟','','🧊','','☕','','🍿','','🧃','','🧸','','📦','','🐶','','💄','','🌾','','🍞'];
+const EMOJI_CAT = ['🥗','','🥚','','','','🧊','','','','🍿','','🧃','','🧸','','📦','','🐶','','💄','','🌾','','🍞'];
 const UNITS = ['шт','кг','г','л','мл','упак','пачка','банка','бут','дес'];
 const UNIT_LABEL = {'шт':'шт','кг':'кг','г':'г','л':'л','мл':'мл','упак':'упак.','пачка':'пачка','банка':'банка','бут':'бут.','дес':'дес.'};
 const UNIT_STEP = {'шт':1,'кг':.5,'г':100,'л':.5,'мл':100,'упак':1,'пачка':1,'банка':1,'бут':1,'дес':1};
@@ -627,6 +625,10 @@ function remapLegacy(cat, name){
   if (cat==='grocery') return guessCategory(name,'bakaleya');
   return cat;
 }
+function normCat(cat, name){
+  if (LEGACY_IDS.includes(cat)) return remapLegacy(cat, name);
+  return CATS.some(c=>c.id===cat) ? cat : 'other';
+}
 const CATALOG = [
   ['Молоко',1,'л','dairy'],['Хлеб',1,'шт','bread'],['Яйца',1,'дес','eggs'],['Сыр',300,'г','dairy'],
   ['Масло сливочное',1,'пачка','dairy'],['Йогурт',4,'шт','dairy'],['Творог',400,'г','dairy'],['Сметана',300,'г','dairy'],
@@ -643,8 +645,6 @@ const CATALOG = [
   ['Стиральный порошок',1,'упак','chem'],['Губки для посуды',1,'упак','chem'],['Мусорные пакеты',1,'упак','chem'],['Туалетная бумага',1,'упак','chem'],
   ['Вино',1,'бут','alcohol'],['Пиво',2,'бут','alcohol'],['Пластырь',1,'упак','pharmacy'],['Витамины',1,'упак','pharmacy']
 ].map(([n,q,u,c]) => ({n,q,u,c}));
-
-/* ---------- МАГАЗИНЫ / АПТЕКИ ---------- */
 const STORES = [
   {id:'globus',   name:'ГиперГлобус',   kind:'store', bg:'#005CA9', fg:'#FFD200', g:'G'},
   {id:'pyat',     name:'Пятёрочка',     kind:'store', bg:'#D6001C', fg:'#FFFFFF', g:'5'},
@@ -670,7 +670,6 @@ const storeById = id => STORES.find(s=>s.id===id) || null;
 function storeLogo(id, size=40){
   const s = storeById(id);
   if (!s) return `<span class="l-emoji" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.5)}px">🛒</span>`;
-  const fs = s.g.length>1 ? Math.round(size*.34) : Math.round(size*.5);
   return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" style="flex:none;border-radius:${Math.round(size*.28)}px" aria-hidden="true">
     <rect width="48" height="48" rx="13" fill="${s.bg}"/>
     <text x="24" y="${s.g==='+'?30:31}" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="${s.g.length>1?15:(s.g==='+'?26:24)}" fill="${s.fg}">${esc(s.g)}</text>
@@ -1426,11 +1425,14 @@ const Cloud = {
     }
   },
   async migrateLegacy(){
-    const {doc} = this.sdk;
+    const {doc, collection, query, where, getDocs} = this.sdk;
+    const gid = this._gid();
     const cats = mergedCats(this.cache.group.cats);
-    const ops = [b=>b.update(doc(this.db,'groups',this._gid()), {cats})];
-    this.cache.items.filter(i=>LEGACY_IDS.includes(i.category)).forEach(i=>ops.push(b=>b.update(doc(this.db,'items',i.id), {category:remapLegacy(i.category,i.name)})));
-    this.cache.favorites.filter(f=>LEGACY_IDS.includes(f.category)).forEach(f=>ops.push(b=>b.update(doc(this.db,'favorites',f.id), {category:remapLegacy(f.category,f.name)})));
+    const ops = [b=>b.update(doc(this.db,'groups',gid), {cats})];
+    const its = await getDocs(query(collection(this.db,'items'), where('groupId','==',gid)));
+    its.docs.forEach(d=>{ const i=d.data(); if (LEGACY_IDS.includes(i.category)) ops.push(b=>b.update(d.ref,{category:remapLegacy(i.category,i.name)})); });
+    const favs = await getDocs(query(collection(this.db,'favorites'), where('groupId','==',gid)));
+    favs.docs.forEach(d=>{ const f=d.data(); if (LEGACY_IDS.includes(f.category)) ops.push(b=>b.update(d.ref,{category:remapLegacy(f.category,f.name)})); });
     await this._batches(ops);
   },
   async register({name,email,pass}){
@@ -1874,14 +1876,25 @@ function itemRow(it, {shop=false, enter=false}={}){
 }
 function groupItems(items, order, opts){
   const newPos = opts.newPos, html = [];
+  const seen = new Set();
   for (const cid of order){
     const arr = items.filter(i=>i.category===cid);
     if (!arr.length) continue;
+    arr.forEach(i=>seen.add(i.id));
     const c = catOf(cid);
     html.push(`<div class="cat-head tone-${c.tone||'slate'}"><span class="cat-ico">${c.emoji}</span><b>${esc(catShort(c))}</b><small>${arr.length}</small></div>`);
     arr.sort((a,b)=>a.order-b.order).forEach(it=>{
       newPos[it.id] = 'a';
       html.push(itemRow(it, {shop:opts.shop, enter:UI.prevPos[it.id] !== 'a'}));
+    });
+  }
+  const orphan = items.filter(i=>!seen.has(i.id));
+  if (orphan.length){
+    const c = catOf('other');
+    html.push(`<div class="cat-head tone-${c.tone||'slate'}"><span class="cat-ico">${c.emoji}</span><b>${esc(catShort(c))}</b><small>${orphan.length}</small></div>`);
+    orphan.sort((a,b)=>a.order-b.order).forEach(it=>{
+      newPos[it.id]='a';
+      html.push(itemRow(it,{shop:opts.shop, enter:UI.prevPos[it.id]!=='a'}));
     });
   }
   return html.join('');
@@ -2078,7 +2091,7 @@ function screenMore(){
   </div></div>
   <div class="more-sec"><div class="sec-label">${icon('download',13)} Данные</div><div class="card">
     <button type="button" class="btn ghost block sm" data-action="export-data">${icon('download',16)} Экспорт данных (JSON)</button>
-    <p style="font-size:11.5px;color:var(--ink-3);font-weight:600;margin-top:10px;text-align:center">Наши покупки v1.2.0 · магазины и категории · автосохранение 🥦</p>
+    <p style="font-size:11.5px;color:var(--ink-3);font-weight:600;margin-top:10px;text-align:center">Наши покупки v1.2.1 · магазины и категории · автосохранение 🥦</p>
   </div></div>
   <button type="button" class="btn danger-ghost block" data-action="logout">${icon('logout',17)} Выйти из аккаунта</button>`;
 }
@@ -2307,18 +2320,19 @@ function render(){
   document.title = (unread ? `(${unread}) ` : '') + 'Наши покупки';
   if (UI.tab !== 'shop' || st !== 'main') closeCelebrate();
 }
-let migrating = false;
+let migrating = false, lastMigrate = 0;
 function onSnap(s){
   const prevG = UI.lastGroupId;
   S = s;
-  const legacy = s.group && Array.isArray(s.group.cats) && s.group.cats.some(c=>LEGACY_IDS.includes(c.id));
-  CATS = (s.group && Array.isArray(s.group.cats) && s.group.cats.length && !legacy) ? s.group.cats.map(c=>({...c})) : DEFAULT_CATS.map(c=>({...c}));
-  if (legacy && !migrating && store){
-    const flag = 'np.migrated.'+s.group.id;
-    if (!localStorage.getItem(flag)){
-      localStorage.setItem(flag,'1'); migrating = true;
-      store.migrateLegacy().catch(e=>console.warn(e)).finally(()=>{ migrating=false; });
-    }
+  const legacyCats = s.group && Array.isArray(s.group.cats) && s.group.cats.some(c=>LEGACY_IDS.includes(c.id));
+  CATS = (s.group && Array.isArray(s.group.cats) && s.group.cats.length && !legacyCats) ? s.group.cats.map(c=>({...c})) : DEFAULT_CATS.map(c=>({...c}));
+  // нормализуем категории на лету: ни один товар не может «потеряться»
+  S.items = (s.items||[]).map(i=>({...i, category:normCat(i.category, i.name)}));
+  S.favorites = (s.favorites||[]).map(f=>({...f, category:normCat(f.category, f.name)}));
+  const rawLegacy = (s.items||[]).some(i=>LEGACY_IDS.includes(i.category)) || (s.favorites||[]).some(f=>LEGACY_IDS.includes(f.category));
+  if (s.group && (legacyCats || rawLegacy) && !migrating && store && (Date.now()-lastMigrate > 4000)){
+    lastMigrate = Date.now(); migrating = true;
+    store.migrateLegacy().catch(e=>console.warn(e)).finally(()=>{ migrating=false; });
   }
   if (UI.catFilter!=='all' && !CATS.some(c=>c.id===UI.catFilter)) UI.catFilter='all';
   if (s.group){
