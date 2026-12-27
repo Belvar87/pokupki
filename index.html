@@ -2212,6 +2212,14 @@ function sheetRenameList(l){
       <div class="err" id="formError">${icon('alert',15)}<span></span></div>
       <button type="submit" class="btn primary block">Сохранить</button></form>`;
 }
+const QUICK_PRESETS = [
+  {name:'Молоко 1л', qty:1, unit:'л', category:'dairy'},
+  {name:'Хлеб чёрный', qty:1, unit:'шт', category:'bread'},
+  {name:'Яйца 10шт', qty:10, unit:'шт', category:'eggs'},
+  {name:'Помидоры 1кг', qty:1, unit:'кг', category:'produce'},
+  {name:'Курица 1кг', qty:1, unit:'кг', category:'meat'},
+  {name:'Сыр 300г', qty:300, unit:'г', category:'dairy'}
+];
 function sheetItem(item){
   const edit = !!item;
   const it = item || {name:'', qty:1, unit:'шт', category:(CATS[0]?CATS[0].id:'produce'), comment:''};
