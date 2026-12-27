@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Покупки">
 <meta name="theme-color" content="#F6F3EA">
 <title>Наши покупки</title>
-<!-- v1.2.1: товары со старыми категориями больше не пропадают; миграция дочитывает товары из базы. -->
+<!-- v1.3.0: +Верный/Азбука Вкуса/Ароматный Мир/ВинЛаб; официальные SVG-логотипы с офлайн-фолбэком на бейдж. -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect x='4' y='4' width='88' height='88' rx='24' fill='%231F8A4C'/%3E%3Cg stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M25 40h46l-5 26a9 9 0 0 1-9 8H39a9 9 0 0 1-9-8L25 40z'/%3E%3Cpath d='M36 40l10-17M60 40L50 23'/%3E%3C/g%3E%3Ccircle cx='69' cy='29' r='9' fill='%23E5484D'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -264,6 +264,11 @@ html[data-theme="dark"] .cb{color:#07130A}
 .store-card .s-name{font-size:13.5px;font-weight:800;line-height:1.25}
 .store-card .s-sub{font-size:11px;color:var(--ink-3);font-weight:700}
 .store-card.has .s-sub{color:var(--green-strong)}
+.slogo{position:relative;display:inline-flex;flex:none;overflow:hidden;background:#fff}
+.slogo img{width:100%;height:100%;object-fit:contain;display:block}
+.slogo .fb{display:none;width:100%;height:100%;align-items:center;justify-content:center}
+.slogo.err img{display:none}
+.slogo.err .fb{display:flex}
 .receipt{background:var(--surface);border:1px solid var(--line);border-radius:4px;box-shadow:var(--sh-1);margin-bottom:16px;position:relative;padding:16px 16px 14px;cursor:pointer}
 .receipt.row-enter{animation:rowIn .5s cubic-bezier(.25,1.2,.4,1)}
 .r-edge{position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle at 8px 0px,var(--bg) 5px,transparent 5.5px);background-size:16px 10px;background-repeat:repeat-x}
@@ -645,35 +650,46 @@ const CATALOG = [
   ['Стиральный порошок',1,'упак','chem'],['Губки для посуды',1,'упак','chem'],['Мусорные пакеты',1,'упак','chem'],['Туалетная бумага',1,'упак','chem'],
   ['Вино',1,'бут','alcohol'],['Пиво',2,'бут','alcohol'],['Пластырь',1,'упак','pharmacy'],['Витамины',1,'упак','pharmacy']
 ].map(([n,q,u,c]) => ({n,q,u,c}));
+const LT = 'https://logo-teka.com/wp-content/uploads/';
 const STORES = [
   {id:'globus',   name:'ГиперГлобус',   kind:'store', bg:'#005CA9', fg:'#FFD200', g:'G'},
-  {id:'pyat',     name:'Пятёрочка',     kind:'store', bg:'#D6001C', fg:'#FFFFFF', g:'5'},
-  {id:'magnit',   name:'Магнит',        kind:'store', bg:'#E4002B', fg:'#FFFFFF', g:'М'},
-  {id:'dixy',     name:'Дикси',         kind:'store', bg:'#EF7D00', fg:'#FFFFFF', g:'Д'},
-  {id:'monet',    name:'Монеточка',     kind:'store', bg:'#E2001A', fg:'#FFFFFF', g:'●'},
-  {id:'auchan',   name:'Ашан',          kind:'store', bg:'#E4002B', fg:'#FFFFFF', g:'А'},
-  {id:'perek',    name:'Перекрёсток',   kind:'store', bg:'#00843D', fg:'#FFFFFF', g:'+'},
-  {id:'kb',       name:'Красное и Белое',kind:'store',bg:'#C8102E', fg:'#FFD200', g:'КБ'},
-  {id:'bristol',  name:'Бристоль',      kind:'store', bg:'#D22630', fg:'#FFFFFF', g:'Б'},
-  {id:'lenta',    name:'Лента',         kind:'store', bg:'#0057B8', fg:'#FFD200', g:'Л'},
-  {id:'spar',     name:'Спар',          kind:'store', bg:'#00843D', fg:'#FFFFFF', g:'S'},
-  {id:'metro',    name:'Метро',         kind:'store', bg:'#003E7E', fg:'#FFD200', g:'M'},
-  {id:'chizh',    name:'Чижик',         kind:'store', bg:'#FFD200', fg:'#00843D', g:'Ч'},
-  {id:'vkusvill', name:'ВкусВилл',      kind:'store', bg:'#00A651', fg:'#FFFFFF', g:'В'},
-  {id:'detmir',   name:'Детский мир',   kind:'store', bg:'#00AEEF', fg:'#FFFFFF', g:'Д'},
+  {id:'pyat',     name:'Пятёрочка',     kind:'store', bg:'#D6001C', fg:'#FFFFFF', g:'5', logo:LT+'2025/06/pyaterochka-logo.svg'},
+  {id:'magnit',   name:'Магнит',        kind:'store', bg:'#E4002B', fg:'#FFFFFF', g:'М', logo:LT+'2025/06/magnit-sign-logo.svg'},
+  {id:'dixy',     name:'Дикси',         kind:'store', bg:'#EF7D00', fg:'#FFFFFF', g:'Д', logo:LT+'2025/07/dixy-sign-logo.svg'},
+  {id:'monet',    name:'Монеточка',     kind:'store', bg:'#E2001A', fg:'#FFFFFF', g:'●', logo:LT+'2025/08/monetka-sign-logo.svg'},
+  {id:'auchan',   name:'Ашан',          kind:'store', bg:'#E4002B', fg:'#FFFFFF', g:'А', logo:LT+'2025/07/auchan-logo-eng.svg'},
+  {id:'perek',    name:'Перекрёсток',   kind:'store', bg:'#00843D', fg:'#FFFFFF', g:'+', logo:LT+'2025/06/perekrestok-icon-logo.svg'},
+  {id:'kb',       name:'Красное и Белое',kind:'store',bg:'#C8102E', fg:'#FFD200', g:'КБ', logo:LT+'2025/06/krasnoe-i-beloe-sign-logo.svg'},
+  {id:'bristol',  name:'Бристоль',      kind:'store', bg:'#D22630', fg:'#FFFFFF', g:'Б', logo:LT+'2025/06/bristol-logo.svg'},
+  {id:'lenta',    name:'Лента',         kind:'store', bg:'#0057B8', fg:'#FFD200', g:'Л', logo:LT+'2025/06/lenta-logo.svg'},
+  {id:'spar',     name:'Спар',          kind:'store', bg:'#00843D', fg:'#FFFFFF', g:'S', logo:LT+'2026/03/spar-vertical-logo.svg'},
+  {id:'metro',    name:'Метро',         kind:'store', bg:'#003E7E', fg:'#FFD200', g:'M', logo:LT+'2025/08/metro-cash-carry-logo.svg'},
+  {id:'chizh',    name:'Чижик',         kind:'store', bg:'#FFD200', fg:'#00843D', g:'Ч', logo:LT+'2025/07/chizhik-sign-logo.svg'},
+  {id:'vkusvill', name:'ВкусВилл',      kind:'store', bg:'#00A651', fg:'#FFFFFF', g:'В', logo:LT+'2025/06/vkusvill-sign-logo.svg'},
+  {id:'detmir',   name:'Детский мир',   kind:'store', bg:'#00AEEF', fg:'#FFFFFF', g:'Д', logo:LT+'2025/08/detskiy-mir-vertical-logo.svg'},
+  {id:'verny',    name:'Верный',        kind:'store', bg:'#E4002B', fg:'#FFFFFF', g:'В', logo:LT+'2026/12/verny-logo.svg'},
+  {id:'azbuka',   name:'Азбука Вкуса',  kind:'store', bg:'#00843D', fg:'#FFFFFF', g:'А', logo:LT+'2025/07/azbuka-vkusa-sign-logo.svg'},
+  {id:'aromir',   name:'Ароматный Мир', kind:'store', bg:'#8E24AA', fg:'#FFFFFF', g:'А', logo:LT+'2026/05/am-aromatniy-mir-icon-logo.svg'},
+  {id:'winelab',  name:'ВинЛаб',        kind:'store', bg:'#6A1B9A', fg:'#FFFFFF', g:'В', logo:LT+'2026/10/winelab-logo.svg'},
   {id:'magnitap', name:'Магнит Аптека', kind:'pharmacy', bg:'#E4002B', fg:'#FFFFFF', g:'+'},
-  {id:'gorzdrav', name:'Горздрав',      kind:'pharmacy', bg:'#00A651', fg:'#FFFFFF', g:'+'},
-  {id:'stolichki',name:'Столички',      kind:'pharmacy', bg:'#0057B8', fg:'#FFFFFF', g:'+'},
-  {id:'rigla',    name:'Ригла',         kind:'pharmacy', bg:'#7AB800', fg:'#FFFFFF', g:'Р'}
+  {id:'gorzdrav', name:'Горздрав',      kind:'pharmacy', bg:'#00A651', fg:'#FFFFFF', g:'+', logo:LT+'2026/10/gorzdrav-logo.svg'},
+  {id:'stolichki',name:'Столички',      kind:'pharmacy', bg:'#0057B8', fg:'#FFFFFF', g:'+', logo:LT+'2026/11/stolichki-promo-logo.svg'},
+  {id:'rigla',    name:'Ригла',         kind:'pharmacy', bg:'#7AB800', fg:'#FFFFFF', g:'Р', logo:LT+'2026/11/rigla-logo.svg'}
 ];
 const storeById = id => STORES.find(s=>s.id===id) || null;
-function storeLogo(id, size=40){
-  const s = storeById(id);
-  if (!s) return `<span class="l-emoji" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.5)}px">🛒</span>`;
-  return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" style="flex:none;border-radius:${Math.round(size*.28)}px" aria-hidden="true">
+function storeBadge(s, size){
+  return `<svg width="100%" height="100%" viewBox="0 0 48 48" aria-hidden="true">
     <rect width="48" height="48" rx="13" fill="${s.bg}"/>
     <text x="24" y="${s.g==='+'?30:31}" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="${s.g.length>1?15:(s.g==='+'?26:24)}" fill="${s.fg}">${esc(s.g)}</text>
   </svg>`;
+}
+function storeLogo(id, size=40){
+  const s = storeById(id);
+  const r = Math.round(size*.28);
+  if (!s) return `<span class="l-emoji" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.5)}px">🛒</span>`;
+  const badge = storeBadge(s, size);
+  if (!s.logo) return `<span class="slogo" style="width:${size}px;height:${size}px;border-radius:${r}px"><span class="fb" style="display:flex">${badge}</span></span>`;
+  return `<span class="slogo" style="width:${size}px;height:${size}px;border-radius:${r}px"><img src="${s.logo}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('err')"><span class="fb">${badge}</span></span>`;
 }
 const IC = {
   plus:'<path d="M12 5v14M5 12h14"/>',
@@ -2091,7 +2107,7 @@ function screenMore(){
   </div></div>
   <div class="more-sec"><div class="sec-label">${icon('download',13)} Данные</div><div class="card">
     <button type="button" class="btn ghost block sm" data-action="export-data">${icon('download',16)} Экспорт данных (JSON)</button>
-    <p style="font-size:11.5px;color:var(--ink-3);font-weight:600;margin-top:10px;text-align:center">Наши покупки v1.2.1 · магазины и категории · автосохранение 🥦</p>
+    <p style="font-size:11.5px;color:var(--ink-3);font-weight:600;margin-top:10px;text-align:center">Наши покупки v1.3.0 · магазины и логотипы · автосохранение 🥦</p>
   </div></div>
   <button type="button" class="btn danger-ghost block" data-action="logout">${icon('logout',17)} Выйти из аккаунта</button>`;
 }
@@ -2326,7 +2342,6 @@ function onSnap(s){
   S = s;
   const legacyCats = s.group && Array.isArray(s.group.cats) && s.group.cats.some(c=>LEGACY_IDS.includes(c.id));
   CATS = (s.group && Array.isArray(s.group.cats) && s.group.cats.length && !legacyCats) ? s.group.cats.map(c=>({...c})) : DEFAULT_CATS.map(c=>({...c}));
-  // нормализуем категории на лету: ни один товар не может «потеряться»
   S.items = (s.items||[]).map(i=>({...i, category:normCat(i.category, i.name)}));
   S.favorites = (s.favorites||[]).map(f=>({...f, category:normCat(f.category, f.name)}));
   const rawLegacy = (s.items||[]).some(i=>LEGACY_IDS.includes(i.category)) || (s.favorites||[]).some(f=>LEGACY_IDS.includes(f.category));
@@ -2512,7 +2527,7 @@ async function syncWake(){
   } else if (wakeLock){ try{ await wakeLock.release(); }catch(e){} wakeLock = null; }
 }
 function exportData(){
-  const data = {app:'Наши покупки', version:2, exportedAt:new Date().toISOString(),
+  const data = {app:'Наши покупки', version:3, exportedAt:new Date().toISOString(),
     group:{name:S.group.name, code:S.group.code}, members:S.members.map(m=>({name:m.name, role:m.role})),
     lists:S.lists.map(l=>({...l, items:S.items.filter(i=>i.listId===l.id)})),
     favorites:S.favorites, history:S.history};
