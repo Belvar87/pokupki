@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Покупки">
 <meta name="theme-color" content="#F6F3EA">
 <title>Наши покупки</title>
-<!-- v1.3.0: +Верный/Азбука Вкуса/Ароматный Мир/ВинЛаб; официальные SVG-логотипы с офлайн-фолбэком на бейдж. -->
+<!-- v1.4.0: уменьшенная кнопка +; 4 новых магазина; SVG-логотипы Глобус/Магнит Аптека; быстрые пресеты; автодополнение из истории. -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect x='4' y='4' width='88' height='88' rx='24' fill='%231F8A4C'/%3E%3Cg stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M25 40h46l-5 26a9 9 0 0 1-9 8H39a9 9 0 0 1-9-8L25 40z'/%3E%3Cpath d='M36 40l10-17M60 40L50 23'/%3E%3C/g%3E%3Ccircle cx='69' cy='29' r='9' fill='%23E5484D'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@
   --grad-bar:linear-gradient(90deg,#1F8A4C,#7CC24A,#B7D94A);
   --sh-1:0 1px 2px rgba(25,35,22,.05),0 4px 14px rgba(25,35,22,.06);
   --sh-2:0 6px 24px rgba(25,35,22,.12);
-  --sh-fab:0 10px 26px rgba(31,138,76,.38);
+  --sh-fab:0 8px 20px rgba(31,138,76,.38);
   --r-lg:20px; --r-md:14px; --r-sm:10px;
   --tab-h:64px; --kb:0px;
   --toast-bg:#20291D; --toast-ink:#F4F1E6;
@@ -51,7 +51,7 @@ html[data-theme="dark"]{
   --grad-bar:linear-gradient(90deg,#2AA05C,#7CC24A,#C6E05A);
   --sh-1:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.28);
   --sh-2:0 8px 28px rgba(0,0,0,.5);
-  --sh-fab:0 10px 26px rgba(52,179,107,.3);
+  --sh-fab:0 8px 20px rgba(52,179,107,.3);
   --toast-bg:#E9F0E6; --toast-ink:#1A231A;
 }
 .tone-amber{--cfg:var(--amber);--cbg:var(--amber-soft)}
@@ -364,6 +364,9 @@ html[data-theme="dark"] .cb{color:#07130A}
 .choice-card b{font-size:16px;font-weight:800;display:block;margin-bottom:2px}
 .choice-card span{font-size:12.5px;color:var(--ink-2);font-weight:600;line-height:1.4}
 .code-input{font-family:var(--font-disp);font-weight:700;font-size:24px;letter-spacing:.28em;text-align:center;text-transform:uppercase;height:64px}
+.quick-presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.preset-chip{padding:7px 12px;border-radius:99px;background:var(--surface-2);border:1.5px solid var(--line);font-size:12.5px;font-weight:800;color:var(--ink-2);transition:transform .1s,background .15s}
+.preset-chip:active{transform:scale(.92);background:var(--green-soft);border-color:var(--green);color:var(--green-strong)}
 .splash{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 .splash .logo{animation:pulseLogo 1.6s ease-in-out infinite}
 @keyframes pulseLogo{50%{transform:scale(1.07)}}
@@ -412,8 +415,9 @@ html[data-theme="dark"] .cb{color:#07130A}
 .mic-btn.listening{color:#fff;background:var(--tomato);animation:micPulse 1.2s infinite}
 @keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.5)}60%{box-shadow:0 0 0 9px rgba(229,72,77,0)}}
 .voice-hint{font-size:11.5px;color:var(--tomato);font-weight:700;margin-top:5px;min-height:15px}
-.suggest{max-height:190px;overflow-y:auto;border:1px solid var(--line);border-radius:14px;margin-top:6px;background:var(--surface);display:none}
+.suggest{max-height:240px;overflow-y:auto;border:1px solid var(--line);border-radius:14px;margin-top:6px;background:var(--surface);display:none}
 .suggest.show{display:block}
+.sug-group{padding:7px 12px 3px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 .sug-row{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
 .sug-row:last-child{border-bottom:0}
 .sug-row:active{background:var(--surface-2)}
@@ -586,7 +590,7 @@ const catShort = c => c.name.length > 14 ? c.name.slice(0,13)+'…' : c.name;
 const TONES = ['amber','blue','green','pink','violet','teal','slate','lime','red','orange','cyan','brown','indigo','magenta'];
 const TONE_BG = {amber:'var(--amber)',blue:'var(--berry)',green:'var(--green)',pink:'var(--pink)',violet:'var(--violet)',teal:'var(--teal)',slate:'var(--slate)',lime:'var(--lime)',red:'var(--tomato)',orange:'var(--orange)',cyan:'var(--cyan)',brown:'var(--brown)',indigo:'var(--indigo)',magenta:'var(--magenta)'};
 const shopOrder = () => { const ids = CATS.map(c=>c.id); const pref=['produce','bread','meat','fish','dairy','eggs']; return [...pref.filter(p=>ids.includes(p)), ...ids.filter(i=>!pref.includes(i))]; };
-const EMOJI_CAT = ['🥗','','🥚','','','','🧊','','','','🍿','','🧃','','🧸','','📦','','🐶','','💄','','🌾','','🍞'];
+const EMOJI_CAT = ['🥗','','🥚','','🐟','','🧊','','☕','','🍿','','🧃','','🧸','','📦','','🐶','','💄','','🌾','','🍞'];
 const UNITS = ['шт','кг','г','л','мл','упак','пачка','банка','бут','дес'];
 const UNIT_LABEL = {'шт':'шт','кг':'кг','г':'г','л':'л','мл':'мл','упак':'упак.','пачка':'пачка','банка':'банка','бут':'бут.','дес':'дес.'};
 const UNIT_STEP = {'шт':1,'кг':.5,'г':100,'л':.5,'мл':100,'упак':1,'пачка':1,'банка':1,'бут':1,'дес':1};
@@ -650,9 +654,17 @@ const CATALOG = [
   ['Стиральный порошок',1,'упак','chem'],['Губки для посуды',1,'упак','chem'],['Мусорные пакеты',1,'упак','chem'],['Туалетная бумага',1,'упак','chem'],
   ['Вино',1,'бут','alcohol'],['Пиво',2,'бут','alcohol'],['Пластырь',1,'упак','pharmacy'],['Витамины',1,'упак','pharmacy']
 ].map(([n,q,u,c]) => ({n,q,u,c}));
+const QUICK_PRESETS = [
+  {name:'Молоко 1 л', qty:1, unit:'л', category:'dairy'},
+  {name:'Хлеб чёрный', qty:1, unit:'шт', category:'bread'},
+  {name:'Яйца 10 шт', qty:10, unit:'шт', category:'eggs'},
+  {name:'Сыр 300 г', qty:300, unit:'г', category:'dairy'},
+  {name:'Курица 1 кг', qty:1, unit:'кг', category:'meat'},
+  {name:'Помидоры 1 кг', qty:1, unit:'кг', category:'produce'}
+];
 const LT = 'https://logo-teka.com/wp-content/uploads/';
 const STORES = [
-  {id:'globus',   name:'ГиперГлобус',   kind:'store', bg:'#005CA9', fg:'#FFD200', g:'G'},
+  {id:'globus',   name:'ГиперГлобус',   kind:'store', bg:'#005CA9', fg:'#FFD200', g:'G', logo:LT+'2025/08/globus-logo.svg'},
   {id:'pyat',     name:'Пятёрочка',     kind:'store', bg:'#D6001C', fg:'#FFFFFF', g:'5', logo:LT+'2025/06/pyaterochka-logo.svg'},
   {id:'magnit',   name:'Магнит',        kind:'store', bg:'#E4002B', fg:'#FFFFFF', g:'М', logo:LT+'2025/06/magnit-sign-logo.svg'},
   {id:'dixy',     name:'Дикси',         kind:'store', bg:'#EF7D00', fg:'#FFFFFF', g:'Д', logo:LT+'2025/07/dixy-sign-logo.svg'},
@@ -667,26 +679,16 @@ const STORES = [
   {id:'chizh',    name:'Чижик',         kind:'store', bg:'#FFD200', fg:'#00843D', g:'Ч', logo:LT+'2025/07/chizhik-sign-logo.svg'},
   {id:'vkusvill', name:'ВкусВилл',      kind:'store', bg:'#00A651', fg:'#FFFFFF', g:'В', logo:LT+'2025/06/vkusvill-sign-logo.svg'},
   {id:'detmir',   name:'Детский мир',   kind:'store', bg:'#00AEEF', fg:'#FFFFFF', g:'Д', logo:LT+'2025/08/detskiy-mir-vertical-logo.svg'},
-  {id:'verny',    name:'Верный',        kind:'store', bg:'#E4002B', fg:'#FFFFFF', g:'В', logo:LT+'2026/12/verny-logo.svg'},
-  {id:'azbuka',   name:'Азбука Вкуса',  kind:'store', bg:'#00843D', fg:'#FFFFFF', g:'А', logo:LT+'2025/07/azbuka-vkusa-sign-logo.svg'},
-  {id:'aromir',   name:'Ароматный Мир', kind:'store', bg:'#8E24AA', fg:'#FFFFFF', g:'А', logo:LT+'2026/05/am-aromatniy-mir-icon-logo.svg'},
-  {id:'winelab',  name:'ВинЛаб',        kind:'store', bg:'#6A1B9A', fg:'#FFFFFF', g:'В', logo:LT+'2026/10/winelab-logo.svg'},
-  {id:'verny',    name:'Верный',        kind:'store', bg:'#E31E24', fg:'#FFFFFF', g:'В'},
-  {id:'azbuka',   name:'Азбука Вкуса',  kind:'store', bg:'#00843D', fg:'#FFFFFF', g:'А'},
-  {id:'aromir',   name:'Ароматный Мир', kind:'store', bg:'#6B0F1A', fg:'#FFFFFF', g:'А'},
-  {id:'winelab',  name:'ВинЛаб',        kind:'store', bg:'#2C1810', fg:'#FFFFFF', g:'W'},
-  {id:'magnitap', name:'Магнит Аптека', kind:'pharmacy', bg:'#E4002B', fg:'#FFFFFF', g:'+'},
+  {id:'verny',    name:'Верный',        kind:'store', bg:'#E31E24', fg:'#FFFFFF', g:'В', logo:LT+'2026/12/verny-logo.svg'},
+  {id:'azbuka',   name:'Азбука Вкуса',  kind:'store', bg:'#00843D', fg:'#FFD200', g:'А', logo:LT+'2025/07/azbuka-vkusa-sign-logo.svg'},
+  {id:'aromir',   name:'Ароматный Мир', kind:'store', bg:'#6B0F1A', fg:'#FFFFFF', g:'А', logo:LT+'2026/05/am-aromatniy-mir-icon-logo.svg'},
+  {id:'winelab',  name:'ВинЛаб',        kind:'store', bg:'#2C1810', fg:'#FFFFFF', g:'В', logo:LT+'2026/10/winelab-logo.svg'},
+  {id:'magnitap', name:'Магнит Аптека', kind:'pharmacy', bg:'#009BBD', fg:'#FFFFFF', g:'+'},
   {id:'gorzdrav', name:'Горздрав',      kind:'pharmacy', bg:'#00A651', fg:'#FFFFFF', g:'+', logo:LT+'2026/10/gorzdrav-logo.svg'},
   {id:'stolichki',name:'Столички',      kind:'pharmacy', bg:'#0057B8', fg:'#FFFFFF', g:'+', logo:LT+'2026/11/stolichki-promo-logo.svg'},
   {id:'rigla',    name:'Ригла',         kind:'pharmacy', bg:'#7AB800', fg:'#FFFFFF', g:'Р', logo:LT+'2026/11/rigla-logo.svg'}
 ];
 const storeById = id => STORES.find(s=>s.id===id) || null;
-function storeBadge(s, size){
-  return `<svg width="100%" height="100%" viewBox="0 0 48 48" aria-hidden="true">
-    <rect width="48" height="48" rx="13" fill="${s.bg}"/>
-    <text x="24" y="${s.g==='+'?30:31}" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="${s.g.length>1?15:(s.g==='+'?26:24)}" fill="${s.fg}">${esc(s.g)}</text>
-  </svg>`;
-}
 function storeLogo(id, size=40){
   const s = storeById(id);
   const r = Math.round(size*.28);
@@ -695,21 +697,13 @@ function storeLogo(id, size=40){
     <rect width="48" height="48" rx="13" fill="${s.bg}"/>
     <text x="24" y="${s.g==='+'?30:31}" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="${s.g.length>1?15:(s.g==='+'?26:24)}" fill="${s.fg}">${esc(s.g)}</text>
   </svg>`;
-  if (s.id==='globus') {
-    return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" style="flex:none" aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill="#005CA9"/>
-      <text x="16" y="22" text-anchor="middle" font-family="Arial" font-weight="800" font-size="14" fill="#FFD200">G</text>
-    </svg>`;
-  }
-  if (s.id==='magnitap') {
-    return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" style="flex:none" aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill="#009BBD"/>
-      <path d="M13.39 9.04v4.36H9.05v5.22h4.34v4.34h5.22v-4.34h4.34v-5.22h-4.34V9.04h-5.22z" fill="white"/>
-    </svg>`;
+  if (s.id==='magnitap'){
+    return `<span class="slogo" style="width:${size}px;height:${size}px;border-radius:${r}px">
+      <svg width="100%" height="100%" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#009BBD"/><path d="M13.3905 9.04395V13.3954H9.04736V18.6135H13.3905V22.9556H18.6097V18.6135H22.9527V13.3954H18.6097V9.04395H13.3905Z" fill="white"/></svg>
+    </span>`;
   }
   if (!s.logo) return `<span class="slogo" style="width:${size}px;height:${size}px;border-radius:${r}px"><span class="fb" style="display:flex">${badge}</span></span>`;
   return `<span class="slogo" style="width:${size}px;height:${size}px;border-radius:${r}px"><img src="${s.logo}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('err')"><span class="fb">${badge}</span></span>`;
-}
 }
 const IC = {
   plus:'<path d="M12 5v14M5 12h14"/>',
@@ -2127,7 +2121,7 @@ function screenMore(){
   </div></div>
   <div class="more-sec"><div class="sec-label">${icon('download',13)} Данные</div><div class="card">
     <button type="button" class="btn ghost block sm" data-action="export-data">${icon('download',16)} Экспорт данных (JSON)</button>
-    <p style="font-size:11.5px;color:var(--ink-3);font-weight:600;margin-top:10px;text-align:center">Наши покупки v1.3.0 · магазины и логотипы · автосохранение 🥦</p>
+    <p style="font-size:11.5px;color:var(--ink-3);font-weight:600;margin-top:10px;text-align:center">Наши покупки v1.4.0 · магазины и логотипы · автосохранение 🥦</p>
   </div></div>
   <button type="button" class="btn danger-ghost block" data-action="logout">${icon('logout',17)} Выйти из аккаунта</button>`;
 }
@@ -2212,21 +2206,13 @@ function sheetRenameList(l){
       <div class="err" id="formError">${icon('alert',15)}<span></span></div>
       <button type="submit" class="btn primary block">Сохранить</button></form>`;
 }
-const QUICK_PRESETS = [
-  {name:'Молоко 1л', qty:1, unit:'л', category:'dairy'},
-  {name:'Хлеб чёрный', qty:1, unit:'шт', category:'bread'},
-  {name:'Яйца 10шт', qty:10, unit:'шт', category:'eggs'},
-  {name:'Помидоры 1кг', qty:1, unit:'кг', category:'produce'},
-  {name:'Курица 1кг', qty:1, unit:'кг', category:'meat'},
-  {name:'Сыр 300г', qty:300, unit:'г', category:'dairy'}
-];
 function sheetItem(item){
-  const presets = !edit ? `<div class="quick-presets">${QUICK_PRESETS.map((p,i)=>`<button type="button" class="preset-chip" data-action="apply-preset" data-idx="${i}">${esc(p.name)}</button>`).join('')}</div>` : '';
-  return `<div class="s-title">...` + presets + `<form data-form="item"...`;
   const edit = !!item;
   const it = item || {name:'', qty:1, unit:'шт', category:(CATS[0]?CATS[0].id:'produce'), comment:''};
   const fav = edit ? favExists(it.name, it.unit) : false;
+  const presetsHtml = edit ? '' : `<div class="quick-presets">${QUICK_PRESETS.map((p,i)=>`<button type="button" class="preset-chip" data-action="apply-preset" data-idx="${i}">${esc(p.name)}</button>`).join('')}</div>`;
   return `<div class="s-title">${icon(edit?'pencil':'plus',20)} ${edit?'Товар':'Новый товар'}<span class="grow"></span><button type="button" class="icon-btn" data-action="close-sheet" aria-label="Закрыть">${icon('x',18)}</button></div>
+  ${presetsHtml}
   <form data-form="item" id="itemForm" novalidate>
     <input type="hidden" id="itemMode" value="${edit?'edit':'add'}"><input type="hidden" id="itemId" value="${edit?it.id:''}">
     <input type="hidden" id="itemUnit" value="${esc(it.unit)}"><input type="hidden" id="itemCat" value="${esc(it.category)}"><input type="hidden" id="itemFav" value="${fav?'1':'0'}">
@@ -2361,7 +2347,7 @@ function render(){
   const fab = $('#fab');
   const showFab = st==='main' && (UI.tab==='list'||UI.tab==='shop') && S.lists.length>0;
   fab.classList.toggle('hide', !showFab);
-  fab.innerHTML = icon('plus',27);
+  fab.innerHTML = icon('plus',22);
   const unread = unreadCount();
   document.title = (unread ? `(${unread}) ` : '') + 'Наши покупки';
   if (UI.tab !== 'shop' || st !== 'main') closeCelebrate();
@@ -2464,21 +2450,30 @@ function buildSuggestions(q){
     if (seen.has(k)) return; seen.add(k);
     out.push({n,q:qq,u,c,src});
   };
-  S.favorites.forEach(f=>{ if (f.name.toLowerCase().includes(q)) push(f.name,f.qty,f.unit,f.category,'★'); });
-  CATALOG.forEach(c=>{ if (c.n.toLowerCase().includes(q)) push(c.n,c.q,c.u,c.c,''); });
-  const past = new Map();
-  S.items.forEach(i=>past.set(i.name.toLowerCase(), i));
-  S.history.forEach(h=>h.items.forEach(i=>{ if (!past.has(i.name.toLowerCase())) past.set(i.name.toLowerCase(), i); }));
-  past.forEach(i=>{ if (i.name.toLowerCase().includes(q)) push(i.name,i.qty,i.unit,i.category,'↺'); });
-  return out.slice(0,6);
+  const hist = [];
+  S.history.forEach(h=>h.items.forEach(i=>{
+    const k = i.name.toLowerCase()+'|'+i.unit;
+    if (!seen.has(k) && i.name.toLowerCase().includes(q)){ seen.add(k); hist.push({n:i.name,q:i.qty,u:i.unit,c:i.category,src:'↺'}); }
+  }));
+  if (hist.length){ out.push({group:'Из прошлых покупок'}); hist.slice(0,4).forEach(x=>out.push(x)); }
+  const favs = [];
+  S.favorites.forEach(f=>{ if (f.name.toLowerCase().includes(q)) favs.push({n:f.name,q:f.qty,u:f.unit,c:f.category,src:'★'}); });
+  if (favs.length){ out.push({group:'Избранное'}); favs.slice(0,3).forEach(x=>out.push(x)); }
+  const cat = [];
+  CATALOG.forEach(c=>{ if (c.n.toLowerCase().includes(q)) cat.push({n:c.n,q:c.q,u:c.u,c:c.c,src:''}); });
+  if (cat.length){ out.push({group:'Подсказки'}); cat.slice(0,4).forEach(x=>out.push(x)); }
+  return out.slice(0,14);
 }
 function updateSuggest(q){
   const box = $('#sugBox'); if (!box) return;
   SugCache = buildSuggestions(q);
   if (!SugCache.length){ box.classList.remove('show'); box.innerHTML=''; return; }
-  box.innerHTML = SugCache.map((s,ix)=>{
+  let idx = -1;
+  box.innerHTML = SugCache.map((s)=>{
+    if (s.group) return `<div class="sug-group">${esc(s.group)}</div>`;
+    idx++;
     const c = catOf(s.c);
-    return `<button type="button" class="sug-row tone-${c.tone||'slate'}" data-action="suggestion-pick" data-idx="${ix}"><span class="se">${c.emoji}</span>${esc(s.n)}${s.src?` <small style="margin-left:4px">${s.src}</small>`:''}<small>${fmtQty(s.q)} ${esc(unitLabel(s.u))}</small></button>`;
+    return `<button type="button" class="sug-row tone-${c.tone||'slate'}" data-action="suggestion-pick" data-idx="${idx}"><span class="se">${c.emoji}</span>${esc(s.n)}${s.src?` <small style="margin-left:4px">${s.src}</small>`:''}<small>${fmtQty(s.q)} ${esc(unitLabel(s.u))}</small></button>`;
   }).join('');
   box.classList.add('show');
 }
@@ -2683,11 +2678,20 @@ const ACTIONS = {
   'filter-cat': d => { UI.catFilter = d.val; scheduleRender(); Sound.play('tap'); },
   'voice-toggle': toggleVoice,
   'suggestion-pick': d => {
-    const s = SugCache[+d.idx]; if (!s) return;
+    const real = SugCache.filter(s=>!s.group);
+    const s = real[+d.idx]; if (!s) return;
     const set = (id,v)=>{ const el=document.getElementById(id); if (el) el.value=v; };
     set('itemName', s.n); set('itemQty', fmtQty(s.q).replace(/\s/g,''));
     setUnit(s.u); setCat(CATS.some(c=>c.id===s.c)?s.c:(CATS[0]?CATS[0].id:'produce'), true); updateSuggest(''); Sound.play('tap');
     const q = $('#itemQty'); if (q && !isTouch) q.focus();
+  },
+  'apply-preset': d => {
+    const p = QUICK_PRESETS[+d.idx]; if (!p) return;
+    const set = (id,v)=>{ const el=document.getElementById(id); if (el) el.value=v; };
+    set('itemName', p.name); set('itemQty', fmtQty(p.qty).replace(/\s/g,''));
+    setUnit(p.unit); setCat(CATS.some(c=>c.id===p.category)?p.category:(CATS[0]?CATS[0].id:'produce'), true);
+    Sound.play('tap'); vibrate(6);
+    const nm = $('#itemName'); if (nm) nm.focus();
   },
   'qty-minus': ()=>stepQty(-1), 'qty-plus': ()=>stepQty(1),
   'unit-pick': d => { setUnit(d.val); Sound.play('tap'); },
