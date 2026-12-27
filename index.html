@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Покупки">
 <meta name="theme-color" content="#F6F3EA">
 <title>Наши покупки</title>
-<!-- v1.1.1: таймаут облака + запасной локальный режим + показ ошибок; корзина сверху без фильтров; цена за количество; редактируемые категории. -->
+<!-- v1.2.0: новые категории; магазины/аптеки с бренд-значками; списки привязаны к магазинам и перезапускаются; суммы убраны; история = Дата—Магазин. -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect x='4' y='4' width='88' height='88' rx='24' fill='%231F8A4C'/%3E%3Cg stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M25 40h46l-5 26a9 9 0 0 1-9 8H39a9 9 0 0 1-9-8L25 40z'/%3E%3Cpath d='M36 40l10-17M60 40L50 23'/%3E%3C/g%3E%3Ccircle cx='69' cy='29' r='9' fill='%23E5484D'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,13 +24,8 @@
   --tomato:#E5484D; --tomato-soft:#FDE8E8; --amber:#DE8A0B; --amber-soft:#FCF0DA;
   --berry:#3E63DD; --berry-soft:#E7ECFC; --violet:#7C5CD6; --violet-soft:#EFEAFA;
   --teal:#0F9D8F; --teal-soft:#DFF3F1; --pink:#D94F70; --pink-soft:#FBE7EC; --slate:#64748B; --slate-soft:#ECEFF3;
-  --cat-grocery:#B4690E; --cat-grocery-bg:#F7EBD9;
-  --cat-dairy:#3E63DD;  --cat-dairy-bg:#E7ECFC;
-  --cat-veg:#2E9E5B;    --cat-veg-bg:#E1F2E5;
-  --cat-fruit:#D94F70;  --cat-fruit-bg:#FBE7EC;
-  --cat-kids:#7C5CD6;   --cat-kids-bg:#EFEAFA;
-  --cat-chem:#0F9D8F;   --cat-chem-bg:#DFF3F1;
-  --cat-other:#64748B;  --cat-other-bg:#ECEFF3;
+  --orange:#C2410C; --orange-soft:#FDEBD3; --cyan:#0E7490; --cyan-soft:#DFF6FB;
+  --brown:#8A5A2B; --brown-soft:#F3E7D8; --indigo:#4F46E5; --indigo-soft:#E8E9FD; --magenta:#C026D3; --magenta-soft:#FAE8FC;
   --grad-brand:linear-gradient(135deg,#1F8A4C,#8FD45E);
   --grad-bar:linear-gradient(90deg,#1F8A4C,#7CC24A,#B7D94A);
   --sh-1:0 1px 2px rgba(25,35,22,.05),0 4px 14px rgba(25,35,22,.06);
@@ -50,13 +45,8 @@ html[data-theme="dark"]{
   --tomato:#FF6B6E; --tomato-soft:#3A1A1C; --amber:#F5A83C; --amber-soft:#38290F;
   --berry:#7A96FF; --berry-soft:#1B2340; --violet:#A98FE8; --violet-soft:#251B3A;
   --teal:#3FC9B9; --teal-soft:#0F2E2B; --pink:#F27D97; --pink-soft:#3A1B24; --slate:#9AA7B8; --slate-soft:#232A33;
-  --cat-grocery:#E5A455; --cat-grocery-bg:#33260F;
-  --cat-dairy:#8FA6FF;  --cat-dairy-bg:#1B2340;
-  --cat-veg:#52C97E;    --cat-veg-bg:#12331F;
-  --cat-fruit:#F27D97;  --cat-fruit-bg:#3A1B24;
-  --cat-kids:#A98FE8;   --cat-kids-bg:#251B3A;
-  --cat-chem:#3FC9B9;   --cat-chem-bg:#0F2E2B;
-  --cat-other:#9AA7B8;  --cat-other-bg:#232A33;
+  --orange:#FB923C; --orange-soft:#3A2410; --cyan:#22D3EE; --cyan-soft:#0E2E36;
+  --brown:#C89B6A; --brown-soft:#2E2214; --indigo:#8B93F8; --indigo-soft:#1E2140; --magenta:#E879F9; --magenta-soft:#361239;
   --grad-brand:linear-gradient(135deg,#2AA05C,#8FD45E);
   --grad-bar:linear-gradient(90deg,#2AA05C,#7CC24A,#C6E05A);
   --sh-1:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.28);
@@ -64,14 +54,20 @@ html[data-theme="dark"]{
   --sh-fab:0 10px 26px rgba(52,179,107,.3);
   --toast-bg:#E9F0E6; --toast-ink:#1A231A;
 }
-.tone-amber{--cfg:var(--cat-grocery);--cbg:var(--cat-grocery-bg)}
-.tone-blue{--cfg:var(--cat-dairy);--cbg:var(--cat-dairy-bg)}
-.tone-green{--cfg:var(--cat-veg);--cbg:var(--cat-veg-bg)}
-.tone-pink{--cfg:var(--cat-fruit);--cbg:var(--cat-fruit-bg)}
-.tone-violet{--cfg:var(--cat-kids);--cbg:var(--cat-kids-bg)}
-.tone-teal{--cfg:var(--cat-chem);--cbg:var(--cat-chem-bg)}
-.tone-slate{--cfg:var(--cat-other);--cbg:var(--cat-other-bg)}
+.tone-amber{--cfg:var(--amber);--cbg:var(--amber-soft)}
+.tone-blue{--cfg:var(--berry);--cbg:var(--berry-soft)}
+.tone-green{--cfg:var(--green);--cbg:var(--green-soft)}
+.tone-pink{--cfg:var(--pink);--cbg:var(--pink-soft)}
+.tone-violet{--cfg:var(--violet);--cbg:var(--violet-soft)}
+.tone-teal{--cfg:var(--teal);--cbg:var(--teal-soft)}
+.tone-slate{--cfg:var(--slate);--cbg:var(--slate-soft)}
 .tone-lime{--cfg:var(--lime);--cbg:var(--green-soft)}
+.tone-red{--cfg:var(--tomato);--cbg:var(--tomato-soft)}
+.tone-orange{--cfg:var(--orange);--cbg:var(--orange-soft)}
+.tone-cyan{--cfg:var(--cyan);--cbg:var(--cyan-soft)}
+.tone-brown{--cfg:var(--brown);--cbg:var(--brown-soft)}
+.tone-indigo{--cfg:var(--indigo);--cbg:var(--indigo-soft)}
+.tone-magenta{--cfg:var(--magenta);--cbg:var(--magenta-soft)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{font-family:var(--font-ui);font-size:15.5px;line-height:1.45;color:var(--ink);background:var(--bg-deep);overflow:hidden;touch-action:manipulation}
@@ -129,7 +125,7 @@ body[data-stage="auth"] .screen,body[data-stage="group"] .screen{padding-bottom:
 .badge{position:absolute;top:4px;right:4px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--tomato);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
 .list-switch{flex:1;min-width:0;display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:8px 12px;box-shadow:var(--sh-1);transition:transform .12s}
 .list-switch:active{transform:scale(.98)}
-.ls-emoji{font-size:20px;flex:none}
+.ls-emoji{font-size:20px;flex:none;display:flex}
 .ls-name{flex:1;min-width:0;text-align:left;font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ls-count{font-size:11.5px;color:var(--ink-3);font-weight:700;flex:none}
 .h-title{flex:1;font-family:var(--font-disp);font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;padding:6px 2px}
@@ -174,8 +170,9 @@ html[data-theme="dark"] #fab{color:#07130A}
 .sum-cart b{display:block;font-size:16px;color:var(--green-strong);font-variant-numeric:tabular-nums}
 .progress{height:9px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;margin:11px 0 7px}
 .p-fill{height:100%;border-radius:99px;background:var(--grad-bar);transition:width .5s cubic-bezier(.3,.9,.3,1);min-width:0}
-.sum-meta{font-size:12.5px;color:var(--ink-2);font-weight:700;display:flex;justify-content:space-between;gap:8px}
-.sum-done{margin-top:11px}
+.sum-meta{font-size:12.5px;color:var(--ink-2);font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.sum-done{margin-top:11px;display:flex;gap:8px}
+.sum-done .btn{flex:1}
 .coach{background:linear-gradient(140deg,var(--berry-soft),var(--surface) 70%);border:1px solid rgba(62,99,221,.25);position:relative}
 .coach h3{font-size:14.5px;font-weight:800;display:flex;gap:7px;align-items:center;margin-bottom:4px}
 .coach p{font-size:12.5px;color:var(--ink-2);margin-bottom:10px}
@@ -188,7 +185,6 @@ html[data-theme="dark"] #fab{color:#07130A}
 .fav-chip{flex:none;display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-size:13px;font-weight:700;box-shadow:var(--sh-1);transition:transform .12s,border-color .15s}
 .fav-chip:active{transform:scale(.93);border-color:var(--amber)}
 .fav-chip .st{color:var(--amber)}
-.fav-chip small{color:var(--ink-3);font-weight:700;font-variant-numeric:tabular-nums}
 .search-bar{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line-2);border-radius:15px;padding:0 12px;height:48px;margin-bottom:10px}
 .search-bar:focus-within{border-color:var(--green)}
 .search-bar input{flex:1;border:0;background:none;font-size:16px;height:100%;outline:none}
@@ -201,7 +197,6 @@ html[data-theme="dark"] #fab{color:#07130A}
 .cat-ico{width:26px;height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none;background:var(--cbg,var(--surface-2))}
 .cat-head b{font-size:13px;font-weight:800;color:var(--cfg,var(--ink))}
 .cat-head small{color:var(--ink-3);font-weight:700;font-size:11.5px}
-.cat-head .csum{margin-left:auto;font-size:11.5px;color:var(--ink-2);font-weight:800;font-variant-numeric:tabular-nums}
 .item{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:11px 13px;margin-bottom:8px;box-shadow:var(--sh-1);cursor:pointer;transition:background .2s,border-color .2s,opacity .3s;position:relative}
 .item:active{border-color:var(--line-2)}
 .item.row-enter{animation:rowIn .4s cubic-bezier(.25,1.2,.4,1)}
@@ -229,14 +224,12 @@ html[data-theme="dark"] .cb{color:#07130A}
 .i-who{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:11.5px;color:var(--ink-3);font-weight:700}
 .i-who .av{width:17px;height:17px;font-size:7.5px;border-width:1px}
 .i-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
-.i-sum{font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums}
 .i-cat-dot{width:8px;height:8px;border-radius:50%;background:var(--cfg,var(--slate))}
 .item.big{padding:15px 14px;border-radius:18px;margin-bottom:9px}
 .item.big .cb{width:42px;height:42px;border-radius:15px}
 .item.big .cb svg{width:22px;height:22px}
 .item.big .i-name{font-size:17.5px}
 .item.big .qty-pill{font-size:13.5px;padding:3px 11px}
-.item.big .i-sum{font-size:16px}
 .cart-box{background:var(--green-soft);border:1.5px dashed rgba(31,138,76,.35);border-radius:20px;padding:10px;margin:0 0 14px}
 .cart-head{display:flex;align-items:center;gap:8px;padding:3px 4px 8px}
 .cart-head b{font-size:13.5px;font-weight:800;color:var(--green-strong);display:flex;align-items:center;gap:7px;flex:1;cursor:pointer}
@@ -263,24 +256,25 @@ html[data-theme="dark"] .cb{color:#07130A}
 .shop-stats{flex:1;min-width:0}
 .shop-stats .big{font-family:var(--font-disp);font-weight:700;font-size:19px;line-height:1.2}
 .shop-stats .sub{font-size:12.5px;color:var(--ink-2);font-weight:700;margin-top:3px}
-.shop-stats .cart-sum{margin-top:8px;font-size:12px;color:var(--ink-3);font-weight:700}
-.shop-stats .cart-sum b{color:var(--green-strong);font-size:15.5px;font-variant-numeric:tabular-nums}
 .wake-chip{position:absolute;top:9px;right:9px;display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:var(--ink-3);border:1px solid var(--line);border-radius:99px;padding:4px 9px;background:var(--surface)}
 .wake-chip.on{color:var(--amber);border-color:rgba(222,138,11,.4);background:var(--amber-soft)}
-.receipt{background:var(--surface);border:1px solid var(--line);border-radius:4px;box-shadow:var(--sh-1);margin-bottom:16px;position:relative;padding:16px 16px 14px}
+.store-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.store-card{display:flex;flex-direction:column;gap:8px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--sh-1);cursor:pointer;transition:transform .12s,border-color .15s;text-align:left}
+.store-card:active{transform:scale(.97);border-color:var(--green)}
+.store-card .s-name{font-size:13.5px;font-weight:800;line-height:1.25}
+.store-card .s-sub{font-size:11px;color:var(--ink-3);font-weight:700}
+.store-card.has .s-sub{color:var(--green-strong)}
+.receipt{background:var(--surface);border:1px solid var(--line);border-radius:4px;box-shadow:var(--sh-1);margin-bottom:16px;position:relative;padding:16px 16px 14px;cursor:pointer}
 .receipt.row-enter{animation:rowIn .5s cubic-bezier(.25,1.2,.4,1)}
 .r-edge{position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle at 8px 0px,var(--bg) 5px,transparent 5.5px);background-size:16px 10px;background-repeat:repeat-x}
 .r-edge.top{top:-1px}
 .r-edge.bot{bottom:-1px;transform:scaleY(-1)}
-.r-head{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--ink-3);text-transform:uppercase;margin-bottom:8px}
-.r-name{font-size:16.5px;font-weight:800;display:flex;align-items:center;gap:8px}
+.r-head{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase;margin-bottom:8px}
+.r-name{font-size:16.5px;font-weight:800;display:flex;align-items:center;gap:9px}
 .r-dash{border:0;border-top:2px dashed var(--line-2);margin:11px 0}
 .r-row{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2);font-weight:600;padding:2.5px 0}
 .r-row b{color:var(--ink);font-variant-numeric:tabular-nums}
 .r-who{display:flex;align-items:center;gap:6px}
-.r-total{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
-.r-total span{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--ink-3)}
-.r-total b{font-family:var(--font-disp);font-weight:700;font-size:18.5px;font-variant-numeric:tabular-nums}
 .barcode{height:26px;margin:12px auto 4px;width:72%;opacity:.75;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 14px,var(--ink) 14px 15px,transparent 15px 17px)}
 .r-actions{display:flex;gap:8px;margin-top:10px}
 .r-actions .btn{flex:1}
@@ -304,7 +298,7 @@ html[data-theme="dark"] .cb{color:#07130A}
 .seg{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:3px;gap:3px}
 .seg-btn{flex:1;height:38px;border-radius:10px;font-size:12.5px;font-weight:800;color:var(--ink-2);display:flex;align-items:center;justify-content:center;gap:5px;transition:background .18s,color .18s}
 .seg-btn.on{background:var(--surface);color:var(--green-strong);box-shadow:var(--sh-1)}
-.sel{height:42px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--surface);padding:0 10px;font-size:14px;font-weight:700}
+.sel{height:42px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--surface);padding:0 10px;font-size:14px;font-weight:700;width:100%}
 .member-row,.list-row,.fav-row,.act-row,.cat-row{display:flex;align-items:center;gap:11px;padding:10px 2px;border-bottom:1px solid var(--line)}
 .member-row:last-child,.list-row:last-child,.fav-row:last-child,.act-row:last-child,.cat-row:last-child{border-bottom:0}
 .member-row .av{width:38px;height:38px;font-size:13px;border:0}
@@ -503,22 +497,18 @@ html[data-theme="dark"] .t-act{color:var(--green-strong);background:rgba(31,138,
 <div id="fx"></div>
 <noscript><div style="position:fixed;inset:0;background:#F6F3EA;display:flex;align-items:center;justify-content:center;font-family:sans-serif;padding:30px;text-align:center">Для работы «Наших покупок» нужен включённый JavaScript.</div></noscript>
 <script>
-/* Сторож запуска + перехват ошибок: показываем понятный экран вместо вечной загрузки */
 window.__npBooted = false;
 window.__npErr = '';
-window.addEventListener('error', function(e){
-  window.__npErr = (e.message || 'ошибка скрипта') + (e.lineno ? ' (строка ' + e.lineno + ')' : '');
-});
+window.addEventListener('error', function(e){ window.__npErr = (e.message||'ошибка скрипта') + (e.lineno?' (строка '+e.lineno+')':''); });
 window.__npWatch = setTimeout(function(){
   if (!window.__npBooted){
     var s = document.getElementById('screen');
-    if (s) s.innerHTML = '<div class="empty" style="padding-top:60px"><div class="empty-art" style="font-size:42px">🛠️</div><h3>Не удалось запуститься</h3><p>' + (window.__npErr ? window.__npErr : 'Похоже, файл скопирован не полностью или сеть блокирует загрузку. Скопируйте код заново целиком (от &lt;!DOCTYPE html&gt; до &lt;/html&gt;) и обновите страницу.') + '</p><div class="empty-btns"><button type="button" class="btn primary" onclick="location.reload()">Перезапустить</button><button type="button" class="btn ghost" onclick="localStorage.setItem(\'np.forceLocal\',\'1\');location.reload()">Открыть локально</button></div></div>';
+    if (s) s.innerHTML = '<div class="empty" style="padding-top:60px"><div class="empty-art" style="font-size:42px">🛠️</div><h3>Не удалось запуститься</h3><p>' + (window.__npErr || 'Скопируйте код заново целиком и обновите страницу.') + '</p><div class="empty-btns"><button type="button" class="btn primary" onclick="location.reload()">Перезапустить</button><button type="button" class="btn ghost" onclick="localStorage.setItem(\'np.forceLocal\',\'1\');location.reload()">Открыть локально</button></div></div>';
   }
 }, 9000);
 </script>
 <script>
 'use strict';
-/* ---------- 1. УТИЛИТЫ ---------- */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,10));
@@ -529,7 +519,7 @@ const isTouch = matchMedia('(pointer: coarse)').matches;
 const FORCE_NEW = new URLSearchParams(location.search).has('new');
 const TAB_ID = uid();
 const PREF_KEY = 'np.prefs.v1';
-let prefs = {theme:'auto', sound:true, notif:false, currency:'₽', wake:true, coachDismissed:false, lastSeen:{}, lastEmail:''};
+let prefs = {theme:'auto', sound:true, notif:false, wake:true, coachDismissed:false, lastSeen:{}, lastEmail:''};
 try{ Object.assign(prefs, JSON.parse(localStorage.getItem(PREF_KEY) || '{}')); }catch(e){}
 function savePrefs(){ try{ localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); }catch(e){} }
 const darkMQ = matchMedia('(prefers-color-scheme: dark)');
@@ -547,7 +537,6 @@ function plural(n, one, few, many){
   if (d >= 2 && d <= 4) return few;
   return many;
 }
-const money = n => round2(n||0).toLocaleString('ru-RU',{maximumFractionDigits:2}) + ' ' + prefs.currency;
 const fmtQty = q => Number(q||0).toLocaleString('ru-RU',{maximumFractionDigits:2});
 const timeHM = ts => new Date(ts).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
 function timeAgo(ts){
@@ -567,23 +556,34 @@ function dateLabel(ts){
 }
 const vibrate = ms => { try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} };
 
-/* ---------- категории ---------- */
+/* ---------- КАТЕГОРИИ (новые) ---------- */
 const DEFAULT_CATS = [
-  {id:'grocery', name:'Продукты',        emoji:'🥫', tone:'amber'},
-  {id:'dairy',   name:'Молочные товары', emoji:'🥛', tone:'blue'},
-  {id:'veg',     name:'Овощи',           emoji:'🥦', tone:'green'},
-  {id:'fruit',   name:'Фрукты',          emoji:'🍎', tone:'pink'},
-  {id:'kids',    name:'Детские товары',  emoji:'🧸', tone:'violet'},
-  {id:'chem',    name:'Бытовая химия',   emoji:'🧼', tone:'teal'},
-  {id:'other',   name:'Прочее',          emoji:'📦', tone:'slate'}
+  {id:'produce',  name:'Овощи и фрукты',      emoji:'🥗', tone:'green'},
+  {id:'dairy',    name:'Молочные товары',     emoji:'🥛', tone:'blue'},
+  {id:'eggs',     name:'Яйца',                emoji:'🥚', tone:'amber'},
+  {id:'meat',     name:'Мясо/птица',          emoji:'🍗', tone:'red'},
+  {id:'fish',     name:'Рыба',                emoji:'🐟', tone:'cyan'},
+  {id:'bread',    name:'Хлеб',                emoji:'🍞', tone:'brown'},
+  {id:'frozen',   name:'Замороженные продукты',emoji:'🧊', tone:'indigo'},
+  {id:'bakaleya', name:'Бакалея',             emoji:'🌾', tone:'orange'},
+  {id:'tea',      name:'Чай/кофе',            emoji:'☕', tone:'brown'},
+  {id:'sweets',   name:'Сладости',            emoji:'🍫', tone:'magenta'},
+  {id:'snacks',   name:'Чипсы/снэки',         emoji:'🍿', tone:'lime'},
+  {id:'alcohol',  name:'Алкоголь',            emoji:'🍷', tone:'violet'},
+  {id:'drinks',   name:'Напитки',             emoji:'🧃', tone:'teal'},
+  {id:'pharmacy', name:'Аптека',              emoji:'💊', tone:'red'},
+  {id:'kids',     name:'Детские товары',      emoji:'🧸', tone:'violet'},
+  {id:'chem',     name:'Бытовая химия',       emoji:'🧼', tone:'teal'},
+  {id:'other',    name:'Прочее',              emoji:'📦', tone:'slate'}
 ];
+const LEGACY_IDS = ['grocery','veg','fruit'];
 let CATS = DEFAULT_CATS.map(c=>({...c}));
-const catOf = id => CATS.find(c=>c.id===id) || CATS[CATS.length-1] || DEFAULT_CATS[6];
-const catShort = c => c.name.length > 12 ? c.name.slice(0,11)+'…' : c.name;
-const TONES = ['amber','blue','green','pink','violet','teal','slate','lime'];
-const TONE_BG = {amber:'var(--cat-grocery)',blue:'var(--cat-dairy)',green:'var(--cat-veg)',pink:'var(--cat-fruit)',violet:'var(--cat-kids)',teal:'var(--cat-chem)',slate:'var(--cat-other)',lime:'var(--lime)'};
-const shopOrder = () => { const ids = CATS.map(c=>c.id); const pref=['veg','fruit']; return [...pref.filter(p=>ids.includes(p)), ...ids.filter(i=>!pref.includes(i))]; };
-const EMOJI_CAT = ['🥫','','🥦','','🧸','','📦','','🐟','','🍞','','🥜','','🍫','','🧃','','🧻','','🍼','','🐶','','💄','','🔧'];
+const catOf = id => CATS.find(c=>c.id===id) || CATS[CATS.length-1] || DEFAULT_CATS[16];
+const catShort = c => c.name.length > 14 ? c.name.slice(0,13)+'…' : c.name;
+const TONES = ['amber','blue','green','pink','violet','teal','slate','lime','red','orange','cyan','brown','indigo','magenta'];
+const TONE_BG = {amber:'var(--amber)',blue:'var(--berry)',green:'var(--green)',pink:'var(--pink)',violet:'var(--violet)',teal:'var(--teal)',slate:'var(--slate)',lime:'var(--lime)',red:'var(--tomato)',orange:'var(--orange)',cyan:'var(--cyan)',brown:'var(--brown)',indigo:'var(--indigo)',magenta:'var(--magenta)'};
+const shopOrder = () => { const ids = CATS.map(c=>c.id); const pref=['produce','bread','meat','fish','dairy','eggs']; return [...pref.filter(p=>ids.includes(p)), ...ids.filter(i=>!pref.includes(i))]; };
+const EMOJI_CAT = ['🥗','','🥚','','🐟','','🧊','','☕','','🍿','','🧃','','🧸','','📦','','🐶','','💄','','🌾','','🍞'];
 const UNITS = ['шт','кг','г','л','мл','упак','пачка','банка','бут','дес'];
 const UNIT_LABEL = {'шт':'шт','кг':'кг','г':'г','л':'л','мл':'мл','упак':'упак.','пачка':'пачка','банка':'банка','бут':'бут.','дес':'дес.'};
 const UNIT_STEP = {'шт':1,'кг':.5,'г':100,'л':.5,'мл':100,'упак':1,'пачка':1,'банка':1,'бут':1,'дес':1};
@@ -598,34 +598,83 @@ function initials(name){
   const w = String(name||'?').trim().split(/\s+/);
   return ((w[0]?.[0]||'') + (w[1]?.[0]||'')).toUpperCase() || '?';
 }
-const CATALOG = [
-  ['Молоко',1,'л','dairy',89],['Хлеб',1,'шт','grocery',52],['Яйца',1,'дес','grocery',129],['Сыр',300,'г','dairy',259],
-  ['Масло сливочное',1,'пачка','dairy',179],['Йогурт',4,'шт','dairy',45],['Творог',400,'г','dairy',139],['Сметана',300,'г','dairy',109],
-  ['Кефир',1,'л','dairy',95],['Помидоры',1,'кг','veg',189],['Огурцы',1,'кг','veg',149],['Картофель',2,'кг','veg',59],
-  ['Лук',1,'кг','veg',45],['Морковь',1,'кг','veg',55],['Капуста',1,'кг','veg',49],['Чеснок',100,'г','veg',39],
-  ['Яблоки',1,'кг','fruit',129],['Бананы',1,'кг','fruit',139],['Апельсины',1,'кг','fruit',159],['Лимоны',2,'шт','fruit',35],
-  ['Виноград',500,'г','fruit',219],['Курица',1,'кг','grocery',329],['Фарш',500,'г','grocery',259],['Рыба',1,'кг','grocery',449],
-  ['Рис',1,'пачка','grocery',119],['Гречка',1,'пачка','grocery',99],['Макароны',1,'пачка','grocery',79],['Мука',1,'кг','grocery',69],
-  ['Сахар',1,'кг','grocery',79],['Соль',1,'пачка','grocery',29],['Чай',1,'пачка','grocery',199],['Кофе',1,'пачка','grocery',399],
-  ['Сок',1,'л','grocery',129],['Вода',5,'л','grocery',99],['Печенье',1,'пачка','grocery',89],['Шоколад',1,'шт','grocery',99],
-  ['Подгузники',1,'упак','kids',899],['Детское питание',4,'шт','kids',75],['Влажные салфетки',1,'упак','kids',119],
-  ['Мыло',1,'шт','chem',59],['Шампунь',1,'бут','chem',289],['Зубная паста',1,'шт','chem',149],
-  ['Стиральный порошок',1,'упак','chem',449],['Губки для посуды',1,'упак','chem',89],['Мусорные пакеты',1,'упак','chem',129],['Туалетная бумага',1,'упак','chem',219]
-].map(([n,q,u,c,p]) => ({n,q,u,c,p}));
 const CAT_WORDS = {
+  produce:['помидор','огурец','огурц','карто','лук','морков','капуст','чеснок','кабач','баклажан','перец','зелень','укроп','петрушк','свекл','яблок','банан','апельсин','лимон','виноград','груш','мандарин','киви','персик','ягод','клубник','малин','арбуз','дыня','гранат','авокадо','салат'],
   dairy:['молок','сыр','йогурт','творог','сметан','кефир','масло слив','ряженк','сливк'],
-  veg:['помидор','огурец','огурц','карто','лук','морков','капуст','чеснок','кабач','баклажан','перец','зелень','укроп','петрушк','свекл'],
-  fruit:['яблок','банан','апельсин','лимон','виноград','груш','мандарин','киви','персик','ягод','клубник','малин','арбуз','дыня','гранат'],
+  eggs:['яйц','яйцо'],
+  meat:['курин','куроч','фарш','говядин','свинин','индейк','колбас','сосиск','бекон','ветчин','мясо','крыл','окороч'],
+  fish:['рыба','лосос','семг','форел','треск','сельд','тунец','креветк','икра','кальмар','минтай'],
+  bread:['хлеб','батон','булк','лаваш','багет','выпечк','круассан'],
+  frozen:['заморож','пельмен','вареник','морожен','овощная смесь'],
+  tea:['чай','кофе','какао'],
+  sweets:['шоколад','конфет','печень','торт','пирожн','зефир','мармелад','сладост','вафл','пряник'],
+  snacks:['чипсы','снэк','сухарик','попкорн','орешк','семечк','крекер'],
+  alcohol:['вино','пиво','водк','виски','коньяк','шампан','алкогол','ликер','ром','джин'],
+  drinks:['сок','вода','лимонад','кола','пейси','морс','компот','напиток','энергетик'],
+  pharmacy:['аптек','лекарст','таблетк','витамин','бинт','пластыр','анальгин','нурофен','парацетам'],
   kids:['подгузник','детск','салфетк влаж','пюре','смесь','соск','игрушк'],
   chem:['мыло','шампун','паста','порошок','губк','мусорн','туалетн бумаг','средство','чистящ','кондиционер для белья','гель для душ'],
-  grocery:['хлеб','яйц','яйцо','курин','куроч','фарш','рыба','рис','гречк','макарон','мука','сахар','соль','чай','кофе','сок','вода','печень','шоколад','батон','колбас','сосиск','масло подсолн','консерв','тушенк','хлопь','овсян']
+  bakaleya:['рис','гречк','макарон','мука','сахар','соль','масло подсолн','консерв','тушенк','хлопь','овсян','крупа','спагетти','лапша','дрожж','сода','уксус','соевый','кетчуп','майонез','горчиц','мед','варень']
 };
-function guessCategory(name){
+function guessCategory(name, fallback){
   const s = String(name).toLowerCase();
-  let id = 'grocery';
-  for (const c of ['dairy','veg','fruit','kids','chem','grocery'])
-    if (CAT_WORDS[c].some(w => s.includes(w))){ id = c; break; }
-  return CATS.some(c=>c.id===id) ? id : (CATS[0] ? CATS[0].id : 'grocery');
+  for (const c of Object.keys(CAT_WORDS))
+    if (CAT_WORDS[c].some(w => s.includes(w))) return CATS.some(k=>k.id===c)?c:(fallback||'other');
+  return fallback || 'other';
+}
+function remapLegacy(cat, name){
+  if (cat==='veg'||cat==='fruit') return 'produce';
+  if (cat==='grocery') return guessCategory(name,'bakaleya');
+  return cat;
+}
+const CATALOG = [
+  ['Молоко',1,'л','dairy'],['Хлеб',1,'шт','bread'],['Яйца',1,'дес','eggs'],['Сыр',300,'г','dairy'],
+  ['Масло сливочное',1,'пачка','dairy'],['Йогурт',4,'шт','dairy'],['Творог',400,'г','dairy'],['Сметана',300,'г','dairy'],
+  ['Кефир',1,'л','dairy'],['Помидоры',1,'кг','produce'],['Огурцы',1,'кг','produce'],['Картофель',2,'кг','produce'],
+  ['Лук',1,'кг','produce'],['Морковь',1,'кг','produce'],['Капуста',1,'кг','produce'],['Чеснок',100,'г','produce'],
+  ['Яблоки',1,'кг','produce'],['Бананы',1,'кг','produce'],['Апельсины',1,'кг','produce'],['Лимоны',2,'шт','produce'],
+  ['Виноград',500,'г','produce'],['Курица',1,'кг','meat'],['Фарш',500,'г','meat'],['Рыба',1,'кг','fish'],
+  ['Рис',1,'пачка','bakaleya'],['Гречка',1,'пачка','bakaleya'],['Макароны',1,'пачка','bakaleya'],['Мука',1,'кг','bakaleya'],
+  ['Сахар',1,'кг','bakaleya'],['Соль',1,'пачка','bakaleya'],['Чай',1,'пачка','tea'],['Кофе',1,'пачка','tea'],
+  ['Сок',1,'л','drinks'],['Вода',5,'л','drinks'],['Печенье',1,'пачка','sweets'],['Шоколад',1,'шт','sweets'],
+  ['Чипсы',1,'пачка','snacks'],['Пельмени',1,'пачка','frozen'],['Мороженое',1,'шт','frozen'],
+  ['Подгузники',1,'упак','kids'],['Детское питание',4,'шт','kids'],['Влажные салфетки',1,'упак','kids'],
+  ['Мыло',1,'шт','chem'],['Шампунь',1,'бут','chem'],['Зубная паста',1,'шт','chem'],
+  ['Стиральный порошок',1,'упак','chem'],['Губки для посуды',1,'упак','chem'],['Мусорные пакеты',1,'упак','chem'],['Туалетная бумага',1,'упак','chem'],
+  ['Вино',1,'бут','alcohol'],['Пиво',2,'бут','alcohol'],['Пластырь',1,'упак','pharmacy'],['Витамины',1,'упак','pharmacy']
+].map(([n,q,u,c]) => ({n,q,u,c}));
+
+/* ---------- МАГАЗИНЫ / АПТЕКИ ---------- */
+const STORES = [
+  {id:'globus',   name:'ГиперГлобус',   kind:'store', bg:'#005CA9', fg:'#FFD200', g:'G'},
+  {id:'pyat',     name:'Пятёрочка',     kind:'store', bg:'#D6001C', fg:'#FFFFFF', g:'5'},
+  {id:'magnit',   name:'Магнит',        kind:'store', bg:'#E4002B', fg:'#FFFFFF', g:'М'},
+  {id:'dixy',     name:'Дикси',         kind:'store', bg:'#EF7D00', fg:'#FFFFFF', g:'Д'},
+  {id:'monet',    name:'Монеточка',     kind:'store', bg:'#E2001A', fg:'#FFFFFF', g:'●'},
+  {id:'auchan',   name:'Ашан',          kind:'store', bg:'#E4002B', fg:'#FFFFFF', g:'А'},
+  {id:'perek',    name:'Перекрёсток',   kind:'store', bg:'#00843D', fg:'#FFFFFF', g:'+'},
+  {id:'kb',       name:'Красное и Белое',kind:'store',bg:'#C8102E', fg:'#FFD200', g:'КБ'},
+  {id:'bristol',  name:'Бристоль',      kind:'store', bg:'#D22630', fg:'#FFFFFF', g:'Б'},
+  {id:'lenta',    name:'Лента',         kind:'store', bg:'#0057B8', fg:'#FFD200', g:'Л'},
+  {id:'spar',     name:'Спар',          kind:'store', bg:'#00843D', fg:'#FFFFFF', g:'S'},
+  {id:'metro',    name:'Метро',         kind:'store', bg:'#003E7E', fg:'#FFD200', g:'M'},
+  {id:'chizh',    name:'Чижик',         kind:'store', bg:'#FFD200', fg:'#00843D', g:'Ч'},
+  {id:'vkusvill', name:'ВкусВилл',      kind:'store', bg:'#00A651', fg:'#FFFFFF', g:'В'},
+  {id:'detmir',   name:'Детский мир',   kind:'store', bg:'#00AEEF', fg:'#FFFFFF', g:'Д'},
+  {id:'magnitap', name:'Магнит Аптека', kind:'pharmacy', bg:'#E4002B', fg:'#FFFFFF', g:'+'},
+  {id:'gorzdrav', name:'Горздрав',      kind:'pharmacy', bg:'#00A651', fg:'#FFFFFF', g:'+'},
+  {id:'stolichki',name:'Столички',      kind:'pharmacy', bg:'#0057B8', fg:'#FFFFFF', g:'+'},
+  {id:'rigla',    name:'Ригла',         kind:'pharmacy', bg:'#7AB800', fg:'#FFFFFF', g:'Р'}
+];
+const storeById = id => STORES.find(s=>s.id===id) || null;
+function storeLogo(id, size=40){
+  const s = storeById(id);
+  if (!s) return `<span class="l-emoji" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.5)}px">🛒</span>`;
+  const fs = s.g.length>1 ? Math.round(size*.34) : Math.round(size*.5);
+  return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" style="flex:none;border-radius:${Math.round(size*.28)}px" aria-hidden="true">
+    <rect width="48" height="48" rx="13" fill="${s.bg}"/>
+    <text x="24" y="${s.g==='+'?30:31}" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="${s.g.length>1?15:(s.g==='+'?26:24)}" fill="${s.fg}">${esc(s.g)}</text>
+  </svg>`;
 }
 const IC = {
   plus:'<path d="M12 5v14M5 12h14"/>',
@@ -670,7 +719,9 @@ const IC = {
   folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>',
   screen:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
   home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/>',
-  tag:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.6"/>'
+  tag:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.6"/>',
+  store:'<path d="M4 10v10h16V10"/><path d="M2 10l2-6h16l2 6"/><path d="M2 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M9 20v-6h6v6"/>',
+  play:'<path d="M7 4l13 8-13 8V4z"/>'
 };
 const icon = (n, size=20, cls='') => `<svg class="ic ${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||IC.info}</svg>`;
 const LOGO = (size=74) => `<svg class="logo" width="${size}" height="${size}" viewBox="0 0 96 96" aria-hidden="true"><rect x="4" y="4" width="88" height="88" rx="24" fill="url(#npGrad)"/><rect x="4" y="4" width="88" height="42" rx="24" fill="#fff" opacity=".12"/><g stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M25 40h46l-4.6 24a9 9 0 0 1-8.8 7H38.4a9 9 0 0 1-8.8-7L25 40z"/><path d="M36 40l10-17M60 40L50 23"/><path d="M40 50v11M48 50v11M56 50v11" stroke-width="4" opacity=".85"/></g><circle cx="69" cy="29" r="9" fill="#E5484D" stroke="#fff" stroke-width="3"/><path d="M69 20c3-4 7-4 8-3-1 3-4 5-8 3z" fill="#2E7D32" stroke="#fff" stroke-width="2"/></svg>`;
@@ -837,6 +888,10 @@ function pushAct(db, groupId, actor, type, text){
   db.activity.unshift(a); db.activity = db.activity.slice(0,150);
   return a;
 }
+function mergedCats(existing){
+  const custom = (existing||[]).filter(c=>!LEGACY_IDS.includes(c.id) && !DEFAULT_CATS.some(d=>d.id===c.id));
+  return [...DEFAULT_CATS.map(c=>({...c})), ...custom];
+}
 const Local = {
   mode:'local', listeners:[], bc:null, sessionUserId:readSession(), _lastRev:0,
   async init(){
@@ -893,6 +948,14 @@ const Local = {
       online: navigator.onLine
     };
   },
+  async migrateLegacy(){
+    this.write((db)=>{
+      const me = this.me(); const g = this.myGroup(db, me);
+      g.cats = mergedCats(g.cats);
+      db.items.forEach(i=>{ if (i.groupId===g.id && LEGACY_IDS.includes(i.category)) i.category = remapLegacy(i.category, i.name); });
+      db.favorites.forEach(f=>{ if (f.groupId===g.id && LEGACY_IDS.includes(f.category)) f.category = remapLegacy(f.category, f.name); });
+    }, false);
+  },
   async register({name,email,pass}){
     name = name.trim(); email = email.trim().toLowerCase();
     if (name.length < 2) throw new Error('Имя — минимум 2 символа');
@@ -928,7 +991,7 @@ const Local = {
       const g = {id:uid(), name, code:genCode(db), ownerId:me.id, members:[me.id], cats:DEFAULT_CATS.map(c=>({...c})), createdAt:Date.now()};
       db.groups.push(g);
       const u = db.users.find(x=>x.id===me.id); u.groupId = g.id;
-      db.lists.push({id:uid(), groupId:g.id, name:'Продукты', icon:'🛒', createdAt:Date.now(), createdBy:me.id});
+      db.lists.push({id:uid(), groupId:g.id, name:'Продукты', icon:'🛒', storeId:null, createdAt:Date.now(), createdBy:me.id});
       setAct(pushAct(db, g.id, me, 'group_create', `${me.name} создал(а) семью «${name}»`));
       return g;
     });
@@ -998,23 +1061,23 @@ const Local = {
       setAct(pushAct(db, g.id, me, 'cats', `${me.name} удалил(а) категорию`));
     });
   },
-  async createList(name, icn){
+  async createList(name, icn, storeId){
     name = (name||'').trim(); if (!name) throw new Error('Введите название списка');
     return this.write((db,setAct)=>{
       const me = this.me(); const g = this.myGroup(db, me);
-      const l = {id:uid(), groupId:g.id, name, icon:icn||'🛒', createdAt:Date.now(), createdBy:me.id};
+      const l = {id:uid(), groupId:g.id, name, icon:icn||'🛒', storeId:storeId||null, createdAt:Date.now(), createdBy:me.id};
       db.lists.push(l);
       setAct(pushAct(db, g.id, me, 'list_new', `${me.name} создал(а) список «${name}»`));
       return l;
     });
   },
-  async renameList(id, name){
+  async renameList(id, name, storeId){
     name = (name||'').trim(); if (!name) throw new Error('Введите название');
     this.write((db,setAct)=>{
       const me = this.me(); const g = this.myGroup(db, me);
       const l = db.lists.find(x=>x.id===id && x.groupId===g.id); if (!l) throw new Error('Список не найден');
-      l.name = name;
-      setAct(pushAct(db, g.id, me, 'list_rename', `${me.name} переименовал(а) список в «${name}»`));
+      l.name = name; if (storeId!==undefined) l.storeId = storeId||null;
+      setAct(pushAct(db, g.id, me, 'list_rename', `${me.name} обновил(а) список «${name}»`));
     });
   },
   async deleteList(id){
@@ -1042,7 +1105,7 @@ const Local = {
     return this.write((db,setAct)=>{
       const me = this.me(); const g = this.myGroup(db, me);
       const it = {id:uid(), groupId:g.id, listId:f.listId, name:f.name.trim(), qty:f.qty, unit:f.unit, category:f.category,
-        comment:(f.comment||'').trim(), price:f.price||0, checked:false, checkedBy:null, checkedAt:null,
+        comment:(f.comment||'').trim(), price:0, checked:false, checkedBy:null, checkedAt:null,
         createdBy:me.id, createdAt:Date.now(), updatedAt:Date.now(), order:Date.now()};
       db.items.push(it);
       setAct(pushAct(db, g.id, me, 'add', `${me.name} добавил(а): ${it.name}`));
@@ -1054,7 +1117,7 @@ const Local = {
       const me = this.me(); const g = this.myGroup(db, me);
       const it = db.items.find(x=>x.id===id && x.groupId===g.id);
       if (!it) throw new Error('Товар уже удалён другим участником');
-      Object.assign(it, {name:f.name.trim(), qty:f.qty, unit:f.unit, category:f.category, comment:(f.comment||'').trim(), price:f.price||0, updatedAt:Date.now()});
+      Object.assign(it, {name:f.name.trim(), qty:f.qty, unit:f.unit, category:f.category, comment:(f.comment||'').trim(), updatedAt:Date.now()});
       setAct(pushAct(db, g.id, me, 'edit', `${me.name} изменил(а): ${it.name}`));
     });
   },
@@ -1107,7 +1170,7 @@ const Local = {
       const me = this.me(); const g = this.myGroup(db, me);
       const key = f.name.trim().toLowerCase()+'|'+f.unit;
       db.favorites = db.favorites.filter(x=>!(x.groupId===g.id && x.name.toLowerCase()+'|'+x.unit===key));
-      if (on) db.favorites.unshift({id:uid(), groupId:g.id, name:f.name.trim(), qty:f.qty, unit:f.unit, category:f.category, price:f.price||0, addedBy:me.id, ts:Date.now()});
+      if (on) db.favorites.unshift({id:uid(), groupId:g.id, name:f.name.trim(), qty:f.qty, unit:f.unit, category:f.category, price:0, addedBy:me.id, ts:Date.now()});
     }, false);
   },
   async removeFavorite(id){ this.write(db=>{ db.favorites = db.favorites.filter(x=>x.id!==id); }, false); },
@@ -1118,22 +1181,22 @@ const Local = {
       const done = db.items.filter(i=>i.listId===listId && i.checked);
       if (!done.length) return null;
       const nameOf = id => { const u = db.users.find(x=>x.id===id); return u ? u.name : 'Участник'; };
-      const total = round2(done.reduce((s,i)=>s + (i.price||0), 0));
-      const h = {id:uid(), groupId:g.id, listId, listName:l.name, listIcon:l.icon, completedAt:Date.now(), completedBy:me.id,
-        total, count:done.length,
-        items: done.map(i=>({name:i.name, qty:i.qty, unit:i.unit, category:i.category, price:i.price||0, comment:i.comment||'', byName:nameOf(i.checkedBy), checkedAt:i.checkedAt}))};
+      const st = storeById(l.storeId);
+      const h = {id:uid(), groupId:g.id, listId, listName:l.name, listIcon:l.icon, storeId:l.storeId||null, storeName:st?st.name:null,
+        completedAt:Date.now(), completedBy:me.id, count:done.length,
+        items: done.map(i=>({name:i.name, qty:i.qty, unit:i.unit, category:i.category, comment:i.comment||'', byName:nameOf(i.checkedBy), checkedAt:i.checkedAt}))};
       db.history.unshift(h);
       const ids = new Set(done.map(i=>i.id));
       db.items = db.items.filter(i=>!ids.has(i.id));
-      setAct(pushAct(db, g.id, me, 'complete', `${me.name} завершил(а) покупки: ${h.count} тов. на ${money(total)}`));
-      return {historyId:h.id, items:done, total, count:h.count};
+      setAct(pushAct(db, g.id, me, 'complete', `${me.name} завершил(а) покупки: ${h.count} тов.${st?' · '+st.name:''}`));
+      return {historyId:h.id, items:done, count:h.count};
     });
   },
   async undoComplete(historyId, items){
     this.write((db)=>{
       const me = this.me(); const g = this.myGroup(db, me);
       const h = db.history.find(x=>x.id===historyId);
-      if (h && !db.lists.some(l=>l.id===h.listId)) db.lists.push({id:h.listId, groupId:g.id, name:h.listName, icon:h.listIcon, createdAt:Date.now(), createdBy:me.id});
+      if (h && !db.lists.some(l=>l.id===h.listId)) db.lists.push({id:h.listId, groupId:g.id, name:h.listName, icon:h.listIcon, storeId:h.storeId||null, createdAt:Date.now(), createdBy:me.id});
       db.history = db.history.filter(x=>x.id!==historyId);
       for (const it of items) if (!db.items.some(x=>x.id===it.id)) db.items.push(it);
     }, false);
@@ -1143,12 +1206,12 @@ const Local = {
       const me = this.me(); const g = this.myGroup(db, me);
       let listId = currentListId;
       if (mode === 'new' || !db.lists.some(l=>l.id===listId)){
-        const l = {id:uid(), groupId:g.id, name:`${h.listName} · повтор`, icon:h.listIcon||'🛒', createdAt:Date.now(), createdBy:me.id};
+        const l = {id:uid(), groupId:g.id, name:`${h.listName} · повтор`, icon:h.listIcon||'🛒', storeId:h.storeId||null, createdAt:Date.now(), createdBy:me.id};
         db.lists.push(l); listId = l.id;
       }
       h.items.forEach((s,ix)=>{
-        db.items.push({id:uid(), groupId:g.id, listId, name:s.name, qty:s.qty, unit:s.unit, category:s.category, comment:s.comment||'',
-          price:s.price||0, checked:false, checkedBy:null, checkedAt:null, createdBy:me.id, createdAt:Date.now()+ix, updatedAt:Date.now(), order:Date.now()+ix});
+        db.items.push({id:uid(), groupId:g.id, listId, name:s.name, qty:s.qty, unit:s.unit, category:LEGACY_IDS.includes(s.category)?remapLegacy(s.category,s.name):s.category, comment:s.comment||'',
+          price:0, checked:false, checkedBy:null, checkedAt:null, createdBy:me.id, createdAt:Date.now()+ix, updatedAt:Date.now(), order:Date.now()+ix});
       });
       setAct(pushAct(db, g.id, me, 'repeat', `${me.name} повторил(а) закупку «${h.listName}» (${h.items.length})`));
       return {listId, count:h.items.length};
@@ -1362,6 +1425,14 @@ const Cloud = {
       await b.commit();
     }
   },
+  async migrateLegacy(){
+    const {doc} = this.sdk;
+    const cats = mergedCats(this.cache.group.cats);
+    const ops = [b=>b.update(doc(this.db,'groups',this._gid()), {cats})];
+    this.cache.items.filter(i=>LEGACY_IDS.includes(i.category)).forEach(i=>ops.push(b=>b.update(doc(this.db,'items',i.id), {category:remapLegacy(i.category,i.name)})));
+    this.cache.favorites.filter(f=>LEGACY_IDS.includes(f.category)).forEach(f=>ops.push(b=>b.update(doc(this.db,'favorites',f.id), {category:remapLegacy(f.category,f.name)})));
+    await this._batches(ops);
+  },
   async register({name,email,pass}){
     name = name.trim();
     if (name.length < 2) throw new Error('Имя — минимум 2 символа');
@@ -1397,7 +1468,7 @@ const Cloud = {
     const gid = uid(), code = genCode(null), lid = uid();
     await setDoc(doc(this.db,'groups',gid), {name, code, ownerId:meId, memberIds:[meId],
       members:{[meId]:{name:u.name, color:u.color, joinedAt:Date.now()}}, cats:DEFAULT_CATS.map(c=>({...c})), createdAt:Date.now()});
-    await setDoc(doc(this.db,'lists',lid), {id:lid, groupId:gid, name:'Продукты', icon:'🛒', createdAt:Date.now(), createdBy:meId});
+    await setDoc(doc(this.db,'lists',lid), {id:lid, groupId:gid, name:'Продукты', icon:'🛒', storeId:null, createdAt:Date.now(), createdBy:meId});
     await updateDoc(doc(this.db,'users',meId), {groupId:gid});
     this.cache.user.groupId = gid;
     await this._attachGroup(gid, true);
@@ -1476,19 +1547,20 @@ const Cloud = {
     await this._batches(ops);
     await this._act('cats', `${this.cache.user.name} удалил(а) категорию`);
   },
-  async createList(name, icn){
+  async createList(name, icn, storeId){
     name = (name||'').trim(); if (!name) throw new Error('Введите название списка');
     const {doc, setDoc} = this.sdk; const u = this.cache.user;
-    const l = {id:uid(), groupId:this._gid(), name, icon:icn||'🛒', createdAt:Date.now(), createdBy:u.id};
+    const l = {id:uid(), groupId:this._gid(), name, icon:icn||'🛒', storeId:storeId||null, createdAt:Date.now(), createdBy:u.id};
     await setDoc(doc(this.db,'lists',l.id), l);
     await this._act('list_new', `${u.name} создал(а) список «${name}»`);
     return l;
   },
-  async renameList(id, name){
+  async renameList(id, name, storeId){
     name = (name||'').trim(); if (!name) throw new Error('Введите название');
     const {doc, updateDoc} = this.sdk;
-    await updateDoc(doc(this.db,'lists',id), {name});
-    await this._act('list_rename', `${this.cache.user.name} переименовал(а) список в «${name}»`);
+    const patch = {name}; if (storeId!==undefined) patch.storeId = storeId||null;
+    await updateDoc(doc(this.db,'lists',id), patch);
+    await this._act('list_rename', `${this.cache.user.name} обновил(а) список «${name}»`);
   },
   async deleteList(id){
     if (this.cache.lists.length <= 1) throw new Error('Единственный список удалить нельзя');
@@ -1510,7 +1582,7 @@ const Cloud = {
   async addItem(f){
     const {doc, setDoc} = this.sdk; const u = this.cache.user;
     const it = {id:uid(), groupId:this._gid(), listId:f.listId, name:f.name.trim(), qty:f.qty, unit:f.unit, category:f.category,
-      comment:(f.comment||'').trim(), price:f.price||0, checked:false, checkedBy:null, checkedAt:null,
+      comment:(f.comment||'').trim(), price:0, checked:false, checkedBy:null, checkedAt:null,
       createdBy:u.id, createdAt:Date.now(), updatedAt:Date.now(), order:Date.now()};
     await setDoc(doc(this.db,'items',it.id), it);
     await this._act('add', `${u.name} добавил(а): ${it.name}`);
@@ -1519,7 +1591,7 @@ const Cloud = {
   async updateItem(id, f){
     const {doc, updateDoc} = this.sdk;
     if (!this.cache.items.some(x=>x.id===id)) throw new Error('Товар уже удалён другим участником');
-    await updateDoc(doc(this.db,'items',id), {name:f.name.trim(), qty:f.qty, unit:f.unit, category:f.category, comment:(f.comment||'').trim(), price:f.price||0, updatedAt:Date.now()});
+    await updateDoc(doc(this.db,'items',id), {name:f.name.trim(), qty:f.qty, unit:f.unit, category:f.category, comment:(f.comment||'').trim(), updatedAt:Date.now()});
     await this._act('edit', `${this.cache.user.name} изменил(а): ${f.name.trim()}`);
   },
   async toggleItem(id){
@@ -1561,7 +1633,7 @@ const Cloud = {
     const dup = this.cache.favorites.filter(x=>x.name.toLowerCase()+'|'+x.unit===key);
     const ops = dup.map(x=>b=>b.delete(doc(this.db,'favorites',x.id)));
     if (on){
-      const fav = {id:uid(), groupId:gid, name:f.name.trim(), qty:f.qty, unit:f.unit, category:f.category, price:f.price||0, addedBy:u.id, ts:Date.now()};
+      const fav = {id:uid(), groupId:gid, name:f.name.trim(), qty:f.qty, unit:f.unit, category:f.category, price:0, addedBy:u.id, ts:Date.now()};
       ops.push(b=>b.set(doc(this.db,'favorites',fav.id), fav));
     }
     await this._batches(ops);
@@ -1573,23 +1645,23 @@ const Cloud = {
     if (!done.length) return null;
     const u = this.cache.user;
     const nameOf = id => { const m = (this.cache.group.members||{})[id]; return m ? m.name : 'Участник'; };
-    const total = round2(done.reduce((s,i)=>s+(i.price||0),0));
-    const h = {id:uid(), groupId:this._gid(), listId, listName:l.name, listIcon:l.icon, completedAt:Date.now(), completedBy:u.id,
-      total, count:done.length,
-      items:done.map(i=>({name:i.name, qty:i.qty, unit:i.unit, category:i.category, price:i.price||0, comment:i.comment||'', byName:nameOf(i.checkedBy), checkedAt:i.checkedAt}))};
+    const st = storeById(l.storeId);
+    const h = {id:uid(), groupId:this._gid(), listId, listName:l.name, listIcon:l.icon, storeId:l.storeId||null, storeName:st?st.name:null,
+      completedAt:Date.now(), completedBy:u.id, count:done.length,
+      items:done.map(i=>({name:i.name, qty:i.qty, unit:i.unit, category:i.category, comment:i.comment||'', byName:nameOf(i.checkedBy), checkedAt:i.checkedAt}))};
     const {doc} = this.sdk;
     const ops = [b=>b.set(doc(this.db,'history',h.id), h)];
     done.forEach(i=>ops.push(b=>b.delete(doc(this.db,'items',i.id))));
     await this._batches(ops);
-    await this._act('complete', `${u.name} завершил(а) покупки: ${h.count} тов. на ${money(total)}`);
-    return {historyId:h.id, items:done, total, count:h.count};
+    await this._act('complete', `${u.name} завершил(а) покупки: ${h.count} тов.${st?' · '+st.name:''}`);
+    return {historyId:h.id, items:done, count:h.count};
   },
   async undoComplete(historyId, items){
     const {doc, deleteDoc, setDoc} = this.sdk;
     const h = this.cache.history.find(x=>x.id===historyId);
     await deleteDoc(doc(this.db,'history',historyId));
     if (h && !this.cache.lists.some(l=>l.id===h.listId)){
-      await setDoc(doc(this.db,'lists',h.listId), {id:h.listId, groupId:h.groupId, name:h.listName, icon:h.listIcon, createdAt:Date.now(), createdBy:this._uid()});
+      await setDoc(doc(this.db,'lists',h.listId), {id:h.listId, groupId:h.groupId, name:h.listName, icon:h.listIcon, storeId:h.storeId||null, createdAt:Date.now(), createdBy:this._uid()});
     }
     await this.restoreItems(items);
   },
@@ -1597,12 +1669,12 @@ const Cloud = {
     const {doc} = this.sdk; const u = this.cache.user;
     let listId = currentListId; const ops = [];
     if (mode==='new' || !this.cache.lists.some(l=>l.id===listId)){
-      const l = {id:uid(), groupId:this._gid(), name:`${h.listName} · повтор`, icon:h.listIcon||'🛒', createdAt:Date.now(), createdBy:u.id};
+      const l = {id:uid(), groupId:this._gid(), name:`${h.listName} · повтор`, icon:h.listIcon||'🛒', storeId:h.storeId||null, createdAt:Date.now(), createdBy:u.id};
       ops.push(b=>b.set(doc(this.db,'lists',l.id), l)); listId = l.id;
     }
     h.items.forEach((s,ix)=>{
-      const it = {id:uid(), groupId:this._gid(), listId, name:s.name, qty:s.qty, unit:s.unit, category:s.category, comment:s.comment||'',
-        price:s.price||0, checked:false, checkedBy:null, checkedAt:null, createdBy:u.id, createdAt:Date.now()+ix, updatedAt:Date.now(), order:Date.now()+ix};
+      const it = {id:uid(), groupId:this._gid(), listId, name:s.name, qty:s.qty, unit:s.unit, category:LEGACY_IDS.includes(s.category)?remapLegacy(s.category,s.name):s.category, comment:s.comment||'',
+        price:0, checked:false, checkedBy:null, checkedAt:null, createdBy:u.id, createdAt:Date.now()+ix, updatedAt:Date.now(), order:Date.now()+ix};
       ops.push(b=>b.set(doc(this.db,'items',it.id), it));
     });
     await this._batches(ops);
@@ -1664,7 +1736,7 @@ function headerHTML(){
   if (UI.tab==='list'){
     row2 = `<div class="h-row">
       <button type="button" class="list-switch" data-action="open-lists">
-        <span class="ls-emoji">${l?esc(l.icon):'🛒'}</span>
+        <span class="ls-emoji">${l&&l.storeId?storeLogo(l.storeId,26):`<span style="font-size:20px">${l?esc(l.icon):'🛒'}</span>`}</span>
         <span class="ls-name">${l?esc(l.name):'Нет списка'}</span>
         <span class="ls-count">${items.length}</span>${icon('chevd',17)}
       </button>
@@ -1672,8 +1744,13 @@ function headerHTML(){
       <button type="button" class="icon-btn" data-action="share-list" aria-label="Поделиться списком">${icon('share',19)}</button>
     </div>`;
   } else if (UI.tab==='shop'){
-    row2 = `<div class="h-row"><div class="h-title">${icon('cart',20)} В магазине</div>
+    const stn = l && l.storeId ? storeById(l.storeId) : null;
+    row2 = `<div class="h-row">
+      <button type="button" class="icon-btn" data-action="go-tab" data-tab="list" aria-label="Назад к списку">${icon('chevl',20)}</button>
+      <div class="h-title">${stn?storeLogo(stn.id,26):icon('cart',20)} ${stn?esc(stn.name):'В магазине'}</div>
       <button type="button" class="wake-chip ${prefs.wake?'on':''}" style="position:static" data-action="wake-toggle">${icon('screen',13)} ${prefs.wake?'экран активен':'экран гаснет'}</button></div>`;
+  } else if (UI.tab==='stores'){
+    row2 = `<div class="h-row"><div class="h-title">${icon('store',20)} Магазины</div></div>`;
   } else if (UI.tab==='history'){
     row2 = `<div class="h-row"><div class="h-title">${icon('receipt',20)} История покупок</div></div>`;
   } else {
@@ -1695,9 +1772,10 @@ function headerHTML(){
 function tabbarHTML(){
   if (stage() !== 'main') return '';
   const remaining = listItems().filter(i=>!i.checked).length;
-  const tabs = [['list','list','Список'], ['shop','cart','Магазин'], ['history','receipt','История'], ['more','sliders','Ещё']];
-  return tabs.map(([id,ic,label])=>`<button type="button" class="tab ${UI.tab===id?'on':''}" data-action="go-tab" data-tab="${id}" aria-label="${label}">
-    <span class="t-ic">${icon(ic,22)}${id==='shop'&&remaining?`<span class="tab-badge">${remaining>99?'99':remaining}</span>`:''}</span><span>${label}</span></button>`).join('');
+  const activeTab = UI.tab==='shop' ? 'list' : UI.tab;
+  const tabs = [['list','list','Список'],['stores','store','Магазины'],['history','receipt','История'],['more','sliders','Ещё']];
+  return tabs.map(([id,ic,label])=>`<button type="button" class="tab ${activeTab===id?'on':''}" data-action="go-tab" data-tab="${id}" aria-label="${label}">
+    <span class="t-ic">${icon(ic,22)}${id==='list'&&remaining?`<span class="tab-badge">${remaining>99?'99':remaining}</span>`:''}</span><span>${label}</span></button>`).join('');
 }
 function screenAuth(){
   if (UI.authView === 'register') return formRegister();
@@ -1708,8 +1786,8 @@ function screenAuth(){
     <p class="tagline">Один список для всей семьи. Отметили в магазине — обновилось у каждого на телефоне. Само.</p>
     <div>
       <div class="feat"><span class="f-ic" style="background:var(--green-soft);color:var(--green-strong)">${icon('zap',21)}</span><div><b>Живая синхронизация</b><span>Добавления и отметки видны всей семье мгновенно, без обновлений.</span></div></div>
-      <div class="feat"><span class="f-ic" style="background:var(--berry-soft);color:var(--berry)">${icon('cart',21)}</span><div><b>Режим «В магазине»</b><span>Крупные чекбоксы, сумма корзины и видно, кто что уже положил.</span></div></div>
-      <div class="feat"><span class="f-ic" style="background:var(--amber-soft);color:var(--amber)">${icon('mic',21)}</span><div><b>Голос и избранное</b><span>Скажите «молоко 2 литра 90 рублей» — товар появится в списке.</span></div></div>
+      <div class="feat"><span class="f-ic" style="background:var(--berry-soft);color:var(--berry)">${icon('store',21)}</span><div><b>Магазины и аптеки</b><span>Список привязан к магазину: открыли, отредактировали, запустили снова.</span></div></div>
+      <div class="feat"><span class="f-ic" style="background:var(--amber-soft);color:var(--amber)">${icon('mic',21)}</span><div><b>Голос и избранное</b><span>Скажите «молоко 2 литра» — товар появится в списке.</span></div></div>
     </div>
     <div class="auth-cta">
       <button type="button" class="btn primary block" data-action="go-register">${icon('plus',19)} Создать аккаунт</button>
@@ -1782,7 +1860,6 @@ function screenGroup(){
   </div>`;
 }
 function itemRow(it, {shop=false, enter=false}={}){
-  const sum = it.price||0;
   const who = it.checked ? memberById(it.checkedBy) : null;
   const c = catOf(it.category);
   return `<div class="item ${it.checked?'checked':''} ${shop?'big':''} ${enter?'row-enter':''}" data-action="open-edit" data-id="${it.id}">
@@ -1792,7 +1869,7 @@ function itemRow(it, {shop=false, enter=false}={}){
       <div class="i-meta"><span class="qty-pill">${fmtQty(it.qty)} ${esc(unitLabel(it.unit))}</span>${it.comment?`<span class="i-com">${icon('message',12)}${esc(it.comment)}</span>`:''}</div>
       ${it.checked&&who?`<div class="i-who">${avatar(who,17)} ${esc(who.name)} · ${timeHM(it.checkedAt||Date.now())}</div>`:''}
     </div>
-    <div class="i-side">${sum?`<b class="i-sum">${money(sum)}</b>`:''}<span class="i-cat-dot tone-${c.tone||'slate'}"></span></div>
+    <div class="i-side"><span class="i-cat-dot tone-${c.tone||'slate'}"></span></div>
   </div>`;
 }
 function groupItems(items, order, opts){
@@ -1801,8 +1878,7 @@ function groupItems(items, order, opts){
     const arr = items.filter(i=>i.category===cid);
     if (!arr.length) continue;
     const c = catOf(cid);
-    const sum = arr.reduce((s,i)=>s+(i.price||0),0);
-    html.push(`<div class="cat-head tone-${c.tone||'slate'}"><span class="cat-ico">${c.emoji}</span><b>${esc(catShort(c))}</b><small>${arr.length}</small>${sum?`<span class="csum">≈ ${money(sum)}</span>`:''}</div>`);
+    html.push(`<div class="cat-head tone-${c.tone||'slate'}"><span class="cat-ico">${c.emoji}</span><b>${esc(catShort(c))}</b><small>${arr.length}</small></div>`);
     arr.sort((a,b)=>a.order-b.order).forEach(it=>{
       newPos[it.id] = 'a';
       html.push(itemRow(it, {shop:opts.shop, enter:UI.prevPos[it.id] !== 'a'}));
@@ -1824,31 +1900,38 @@ function cartBox(all, newPos, shop){
 }
 function screenList(){
   const l = curList();
-  if (!l) return `<div class="empty"><div class="empty-art">${LOGO(72)}</div><h3>Создайте первый список</h3><p>Например, «Продукты на неделю» или «День рождения».</p><button type="button" class="btn primary" data-action="new-list-open">${icon('plus',18)} Новый список</button></div>`;
+  if (!l) return `<div class="empty"><div class="empty-art">${LOGO(72)}</div><h3>Создайте первый список</h3><p>Например, «Продукты на неделю» или выберите магазин на вкладке «Магазины».</p><button type="button" class="btn primary" data-action="new-list-open">${icon('plus',18)} Новый список</button></div>`;
   const all = listItems();
   const q = UI.search.trim().toLowerCase();
   const match = i => (!q || i.name.toLowerCase().includes(q) || (i.comment||'').toLowerCase().includes(q)) && (UI.catFilter==='all' || i.category===UI.catFilter);
   const items = all.filter(match);
   const active = items.filter(i=>!i.checked);
   const doneAll = all.filter(i=>i.checked);
-  const totalAll = round2(all.reduce((s,i)=>s+(i.price||0),0));
-  const totalCart = round2(doneAll.reduce((s,i)=>s+(i.price||0),0));
   const pct = all.length ? Math.round(doneAll.length/all.length*100) : 0;
   const newPos = {};
+  const lastH = S.history.find(h=>h.listId===l.id);
   let h = '';
   if (UI.searchOpen) h += `<div class="search-bar">${icon('search',18)}<input id="searchInput" data-input="search" placeholder="Найти товар…" value="${esc(UI.search)}">${UI.search?`<button type="button" class="icon-btn" data-action="clear-search" style="width:32px;height:32px">${icon('x',16)}</button>`:''}</div>`;
   const counts = {}; all.forEach(i=>counts[i.category]=(counts[i.category]||0)+1);
   h += `<div class="chips hscroll"><button type="button" class="chip ${UI.catFilter==='all'?'on':''}" data-action="filter-cat" data-val="all">Все <small>${all.length}</small></button>${CATS.filter(c=>counts[c.id]).map(c=>`<button type="button" class="chip tone-${c.tone||'slate'} ${UI.catFilter===c.id?'on':''}" data-action="filter-cat" data-val="${c.id}">${c.emoji} ${esc(catShort(c))} <small>${counts[c.id]}</small></button>`).join('')}</div>`;
   if (all.length){
     h += `<div class="card summary">
-      <div class="sum-top"><div><div class="sum-lbl">Оценка списка</div><div class="sum-num">≈ ${money(totalAll)}</div></div>
-      <div class="sum-cart">в корзине<b>≈ ${money(totalCart)}</b></div></div>
+      <div class="sum-top"><div><div class="sum-lbl">Осталось купить</div><div class="sum-num">${all.length-doneAll.length} ${plural(all.length-doneAll.length,'товар','товара','товаров')}</div></div>
+      <div class="sum-cart">в корзине<b>${doneAll.length}</b></div></div>
       <div class="progress"><div class="p-fill" style="width:${pct}%"></div></div>
-      <div class="sum-meta"><span>В корзине ${doneAll.length} из ${all.length}</span><span>${pct}%</span></div>
-      ${doneAll.length?`<div class="sum-done"><button type="button" class="btn soft block sm" data-action="complete-list">${icon('receipt',17)} Завершить покупки · ${doneAll.length}</button></div>`:''}
+      <div class="sum-meta"><span>${pct}% закупки</span><span>${l.storeId?esc((storeById(l.storeId)||{}).name||''):''}</span></div>
+      <div class="sum-done">
+        <button type="button" class="btn primary sm" data-action="go-tab" data-tab="shop">${icon('play',16)} В магазин</button>
+        ${doneAll.length?`<button type="button" class="btn soft sm" data-action="complete-list">${icon('receipt',16)} Завершить · ${doneAll.length}</button>`:''}
+      </div>
     </div>`;
   }
   h += cartBox(all, newPos, false);
+  if (!all.length && lastH){
+    h += `<div class="card"><div class="sec-lbl" style="margin:0 0 8px">${icon('refresh',13)} Прошлая закупка</div>
+      <p style="font-size:13px;color:var(--ink-2);font-weight:600;margin-bottom:10px">${dateLabel(lastH.completedAt)} · ${lastH.count} тов.${lastH.storeName?' · '+esc(lastH.storeName):''}</p>
+      <button type="button" class="btn soft block sm" data-action="repeat-history" data-id="${lastH.id}">${icon('refresh',16)} Повторить прошлую закупку</button></div>`;
+  }
   if (S.members.length === 1 && !prefs.coachDismissed){
     h += `<div class="card coach"><button type="button" class="icon-btn x" data-action="dismiss-coach" style="width:30px;height:30px" aria-label="Скрыть">${icon('x',15)}</button>
       <h3>👨‍👩‍👧 Пригласите семью</h3><p>Отправьте ссылку на приложение и этот код — список станет общим.</p>
@@ -1858,7 +1941,7 @@ function screenList(){
   }
   if (S.favorites.length){
     h += `<div class="sec-row"><span class="sec-lbl">${icon('zap',13)} Быстрое добавление</span><button type="button" class="link-btn" data-action="open-favorites">Все</button></div>
-    <div class="fav-strip hscroll">${S.favorites.slice(0,12).map(f=>`<button type="button" class="fav-chip" data-action="fav-quick" data-id="${f.id}"><span class="st">${icon('star',14,'fill')}</span>${esc(f.name)}${f.price?`<small>${money(f.price)}</small>`:''}</button>`).join('')}</div>`;
+    <div class="fav-strip hscroll">${S.favorites.slice(0,12).map(f=>`<button type="button" class="fav-chip" data-action="fav-quick" data-id="${f.id}"><span class="st">${icon('star',14,'fill')}</span>${esc(f.name)}</button>`).join('')}</div>`;
   }
   if (!all.length){
     h += `<div class="empty"><div class="empty-art">${LOGO(72)}</div><h3>Список пуст</h3><p>Добавьте первый товар — вся семья увидит его сразу же.</p>
@@ -1873,13 +1956,28 @@ function screenList(){
   UI.prevPos = newPos;
   return h;
 }
+function screenStores(){
+  const card = s => {
+    const l = S.lists.find(x=>x.storeId===s.id);
+    const n = l ? S.items.filter(i=>i.listId===l.id && !i.checked).length : 0;
+    return `<button type="button" class="store-card ${l?'has':''}" data-action="open-store" data-id="${s.id}">
+      ${storeLogo(s.id,44)}
+      <span class="s-name">${esc(s.name)}</span>
+      <span class="s-sub">${l?`${n} ${plural(n,'товар','товара','товаров')} · открыть`:'создать список'}</span>
+    </button>`;
+  };
+  return `<div class="sec-lbl" style="margin:2px 2px 10px">${icon('store',14)} Магазины</div>
+    <div class="store-grid">${STORES.filter(s=>s.kind==='store').map(card).join('')}</div>
+    <div class="sec-lbl" style="margin:18px 2px 10px">${icon('tag',14)} Аптеки</div>
+    <div class="store-grid">${STORES.filter(s=>s.kind==='pharmacy').map(card).join('')}</div>
+    <div class="hint-box">Нажмите на магазин, чтобы открыть его список. После покупок список сохраняется — в следующий раз нажмите «Повторить прошлую закупку», отредактируйте и снова запустите.</div>`;
+}
 function screenShop(){
   const l = curList();
   if (!l) return screenList();
   const all = listItems();
   const active = all.filter(i=>!i.checked);
   const done = all.filter(i=>i.checked);
-  const totalCart = round2(done.reduce((s,i)=>s+(i.price||0),0));
   const pct = all.length ? done.length/all.length : 0;
   const C = 2*Math.PI*36;
   const newPos = {};
@@ -1888,8 +1986,7 @@ function screenShop(){
     <div class="ring"><svg width="86" height="86" viewBox="0 0 86 86"><circle class="rt" cx="43" cy="43" r="36" fill="none" stroke-width="8"/><circle class="rf" cx="43" cy="43" r="36" fill="none" stroke-width="8" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg>
       <div class="ring-txt"><b>${done.length}/${all.length}</b><span>в корзине</span></div></div>
     <div class="shop-stats"><div class="big">${active.length ? `Осталось ${active.length}` : 'Всё куплено!'}</div>
-      <div class="sub">${active.length ? plural(active.length,'товар','товара','товаров')+' · идём по отделам' : 'Можно завершать 🎉'}</div>
-      <div class="cart-sum">Корзина: <b>≈ ${money(totalCart)}</b></div></div>
+      <div class="sub">${active.length ? plural(active.length,'товар','товара','товаров')+' · идём по отделам' : 'Можно завершать 🎉'}</div></div>
   </div>`;
   h += cartBox(all, newPos, true);
   if (!all.length){
@@ -1898,17 +1995,17 @@ function screenShop(){
     h += groupItems(active, shopOrder(), {newPos, shop:true});
   }
   UI.prevPos = newPos;
-  maybeCelebrate(all, active, done, totalCart);
+  maybeCelebrate(all, active, done);
   return h;
 }
-function maybeCelebrate(all, active, done, totalCart){
+function maybeCelebrate(all, active, done){
   if (!all.length || active.length || !done.length){ closeCelebrate(); return; }
   const key = UI.listId + ':' + all.length + ':' + Math.max(...done.map(i=>i.checkedAt||0));
   if (UI.celebrateKey === key) return;
   UI.celebrateKey = key;
   const cel = $('#celebrate');
   cel.innerHTML = `<div class="cel-card"><div class="cel-emoji">🎉</div><h2>Всё в корзине!</h2>
-    <p>${done.length} ${plural(done.length,'товар','товара','товаров')} · <b>≈ ${money(totalCart)}</b></p>
+    <p>${done.length} ${plural(done.length,'товар','товара','товаров')} куплено</p>
     <div style="display:flex;flex-direction:column;gap:9px">
       <button type="button" class="btn primary block" data-action="celebrate-finish">${icon('receipt',18)} Завершить и сохранить чек</button>
       <button type="button" class="btn ghost block" data-action="celebrate-dismiss">Купить что-то ещё</button>
@@ -1919,14 +2016,12 @@ function maybeCelebrate(all, active, done, totalCart){
 function closeCelebrate(){ const c=$('#celebrate'); c.classList.remove('on'); c.innerHTML=''; }
 function receiptCard(h, enter){
   const who = [...new Set(h.items.map(i=>i.byName))].filter(Boolean);
-  return `<div class="receipt ${enter?'row-enter':''}"><div class="r-edge top"></div><div class="r-edge bot"></div>
-    <div class="r-head"><span>Наши покупки · чек</span><span>${dateLabel(h.completedAt)}, ${timeHM(h.completedAt)}</span></div>
-    <div class="r-name">${esc(h.listIcon||'🛒')} ${esc(h.listName)}</div>
+  const st = h.storeId ? storeById(h.storeId) : null;
+  return `<div class="receipt ${enter?'row-enter':''}" data-action="open-history" data-id="${h.id}"><div class="r-edge top"></div><div class="r-edge bot"></div>
+    <div class="r-head"><span>${dateLabel(h.completedAt)} · ${timeHM(h.completedAt)}</span><span>${h.count} тов.</span></div>
+    <div class="r-name">${st?storeLogo(st.id,30):`<span style="font-size:22px">${esc(h.listIcon||'🛒')}</span>`} ${esc(h.storeName||h.listName)}</div>
     <hr class="r-dash">
-    <div class="r-row"><span>Товаров</span><b>${h.count}</b></div>
     <div class="r-row"><span>Покупали</span><span class="r-who">${who.slice(0,3).map(n=>esc(n)).join(', ')||'—'}${who.length>3?' +'+(who.length-3):''}</span></div>
-    <hr class="r-dash">
-    <div class="r-total"><span>ИТОГО</span><b>≈ ${money(h.total)}</b></div>
     <div class="barcode"></div>
     <div class="r-actions">
       <button type="button" class="btn soft sm" data-action="repeat-history" data-id="${h.id}">${icon('refresh',16)} Повторить</button>
@@ -1945,10 +2040,10 @@ function screenMore(){
   const themeSeg = [['light','sun','Светлая'],['dark','moon','Тёмная'],['auto','auto','Авто']].map(([v,ic,l])=>`<button type="button" class="seg-btn ${prefs.theme===v?'on':''}" data-action="set-theme" data-val="${v}">${icon(ic,15)} ${l}</button>`).join('');
   const listsRows = S.lists.map(l=>{
     const its = S.items.filter(i=>i.listId===l.id);
-    const sum = round2(its.reduce((s,i)=>s+(i.price||0),0));
-    return `<div class="list-row" data-action="go-list" data-id="${l.id}"><span class="l-emoji">${esc(l.icon)}</span><span class="l-txt"><b>${esc(l.name)}</b><span>${its.length} ${plural(its.length,'товар','товара','товаров')}${sum?' · ≈ '+money(sum):''}</span></span>${icon('chevr',16)}</div>`;
+    const st = l.storeId?storeById(l.storeId):null;
+    return `<div class="list-row" data-action="go-list" data-id="${l.id}"><span class="l-emoji">${st?storeLogo(st.id,30):esc(l.icon)}</span><span class="l-txt"><b>${esc(l.name)}</b><span>${its.length} ${plural(its.length,'товар','товара','товаров')}${st?' · '+esc(st.name):''}</span></span>${icon('chevr',16)}</div>`;
   }).join('');
-  const favRows = S.favorites.length ? S.favorites.map(f=>`<div class="fav-row"><span class="st" style="color:var(--amber)">${icon('star',17,'fill')}</span><span class="f-txt"><b>${esc(f.name)}</b><span>${fmtQty(f.qty)} ${esc(unitLabel(f.unit))}${f.price?' · '+money(f.price):''}</span></span><button type="button" class="icon-btn" data-action="fav-add" data-id="${f.id}" aria-label="В список">${icon('plus',18)}</button><button type="button" class="icon-btn" data-action="fav-remove" data-id="${f.id}" aria-label="Убрать">${icon('trash',17)}</button></div>`).join('') : `<p style="font-size:13px;color:var(--ink-3);font-weight:600;padding:6px 2px">Отмечайте товары звёздочкой в редакторе — они появятся здесь и в полосе быстрого добавления.</p>`;
+  const favRows = S.favorites.length ? S.favorites.map(f=>`<div class="fav-row"><span class="st" style="color:var(--amber)">${icon('star',17,'fill')}</span><span class="f-txt"><b>${esc(f.name)}</b><span>${fmtQty(f.qty)} ${esc(unitLabel(f.unit))}</span></span><button type="button" class="icon-btn" data-action="fav-add" data-id="${f.id}" aria-label="В список">${icon('plus',18)}</button><button type="button" class="icon-btn" data-action="fav-remove" data-id="${f.id}" aria-label="Убрать">${icon('trash',17)}</button></div>`).join('') : `<p style="font-size:13px;color:var(--ink-3);font-weight:600;padding:6px 2px">Отмечайте товары звёздочкой в редакторе — они появятся здесь и в полосе быстрого добавления.</p>`;
   const membersAv = S.members.map(m=>avatar(m,34,'border:0')).join('');
   return `
   <div class="more-sec"><div class="card prof-card">${avatar(u,54,'border:0')}<div class="pinfo"><b>${esc(u.name)}</b><span>${esc(u.email||'')}</span></div><button type="button" class="icon-btn" data-action="edit-profile" aria-label="Изменить профиль">${icon('pencil',19)}</button></div></div>
@@ -1974,8 +2069,6 @@ function screenMore(){
     <div class="set-row"><span class="s-ic" style="background:var(--amber-soft);color:var(--amber)">${icon('vol',18)}</span><div class="s-txt"><b>Звуки</b><span>Отметки, добавление, события семьи</span></div><button type="button" class="switch ${prefs.sound?'on':''}" role="switch" aria-checked="${prefs.sound}" data-action="toggle-sound" aria-label="Звуки"></button></div>
     <div class="set-row"><span class="s-ic" style="background:var(--berry-soft);color:var(--berry)">${icon('bell',18)}</span><div class="s-txt"><b>Системные уведомления</b><span>Когда приложение свёрнуто</span></div><button type="button" class="switch ${prefs.notif?'on':''}" role="switch" aria-checked="${prefs.notif}" data-action="set-notif" aria-label="Уведомления"></button></div>
     <div class="set-row"><span class="s-ic" style="background:var(--teal-soft);color:var(--teal)">${icon('screen',18)}</span><div class="s-txt"><b>Экран в магазине</b><span>Не гасить, пока открыт режим покупок</span></div><button type="button" class="switch ${prefs.wake?'on':''}" role="switch" aria-checked="${prefs.wake}" data-action="set-wake-pref" aria-label="Не гасить экран"></button></div>
-    <div class="set-row"><span class="s-ic" style="background:var(--green-soft);color:var(--green-strong)">₽</span><div class="s-txt"><b>Валюта</b><span>Для примерных цен и итогов</span></div>
-      <select class="sel" data-change="currency" aria-label="Валюта">${['₽','₸','₴','Br','$','€'].map(c=>`<option ${prefs.currency===c?'selected':''}>${c}</option>`).join('')}</select></div>
   </div></div>
   <div class="more-sec"><div class="sec-label">${icon(cloud?'cloud':'wifi',13)} Синхронизация</div><div class="card">
     <div class="sync-stat"><span class="s-ic" style="background:${cloud?'var(--green-soft)':'var(--berry-soft)'};color:${cloud?'var(--green-strong)':'var(--berry)'}">${icon(cloud?'cloud':'wifi',20)}</span>
@@ -1985,7 +2078,7 @@ function screenMore(){
   </div></div>
   <div class="more-sec"><div class="sec-label">${icon('download',13)} Данные</div><div class="card">
     <button type="button" class="btn ghost block sm" data-action="export-data">${icon('download',16)} Экспорт данных (JSON)</button>
-    <p style="font-size:11.5px;color:var(--ink-3);font-weight:600;margin-top:10px;text-align:center">Наши покупки v1.1.1 · облако подключено · автосохранение каждого изменения 🥦</p>
+    <p style="font-size:11.5px;color:var(--ink-3);font-weight:600;margin-top:10px;text-align:center">Наши покупки v1.2.0 · магазины и категории · автосохранение 🥦</p>
   </div></div>
   <button type="button" class="btn danger-ghost block" data-action="logout">${icon('logout',17)} Выйти из аккаунта</button>`;
 }
@@ -2032,42 +2125,47 @@ function sheetCatEdit(cat){
       <button type="submit" class="btn primary block">${edit?'Сохранить':'Создать категорию'}</button>
     </form>`;
 }
+function storeSelect(id, val){
+  return `<select class="sel" id="${id}"><option value="">Без магазина</option>${STORES.map(s=>`<option value="${s.id}" ${val===s.id?'selected':''}>${s.kind==='pharmacy'?'💊 ':'🛒 '}${esc(s.name)}</option>`).join('')}</select>`;
+}
 function sheetLists(){
   const rows = S.lists.map(l=>{
     const its = S.items.filter(i=>i.listId===l.id);
-    const sum = round2(its.reduce((s,i)=>s+(i.price||0),0));
     const left = its.filter(i=>!i.checked).length;
+    const st = l.storeId?storeById(l.storeId):null;
     return `<div class="list-row ${l.id===UI.listId?'on':''}" data-action="switch-list" data-id="${l.id}">
-      <span class="l-emoji">${esc(l.icon)}</span>
-      <span class="l-txt"><b>${esc(l.name)}</b><span>${left} осталось · ${its.length} всего${sum?' · ≈ '+money(sum):''}</span></span>
+      <span class="l-emoji">${st?storeLogo(st.id,30):esc(l.icon)}</span>
+      <span class="l-txt"><b>${esc(l.name)}</b><span>${left} осталось · ${its.length} всего${st?' · '+esc(st.name):''}</span></span>
       <button type="button" class="icon-btn" data-action="rename-list-open" data-id="${l.id}" aria-label="Переименовать">${icon('pencil',16)}</button>
       <button type="button" class="icon-btn" data-action="delete-list" data-id="${l.id}" aria-label="Удалить">${icon('trash',16)}</button>
       ${l.id===UI.listId?`<span style="color:var(--green)">${icon('check',18)}</span>`:''}</div>`;
   }).join('');
   return `<div class="s-title">${icon('folder',20)} Списки семьи</div>${rows}
     <button type="button" class="btn primary block" style="margin-top:14px" data-action="new-list-open">${icon('plus',18)} Новый список</button>
-    <div class="hint-box">Отдельные списки для разных целей: продукты, аптека, подарки, дача — у каждого свои товары и сумма.</div>`;
+    <div class="hint-box">Отдельные списки для разных целей и магазинов. Список магазина сохраняется между закупками.</div>`;
 }
 const EMOJIS = ['🛒','🥦','💊','🎁','🏠','🐶','🎉','🔧'];
 function sheetNewList(){
   return `<div class="s-title">${icon('folder',20)} Новый список</div>
     <form data-form="new-list" novalidate>
       <div class="field"><label class="lbl" for="nlName">Название</label><input class="inp" id="nlName" maxlength="40" placeholder="Аптека, подарки, дача…"></div>
+      <div class="field"><span class="lbl">Магазин</span>${storeSelect('nlStore','')}</div>
       <div class="field"><span class="lbl">Иконка</span><div class="emoji-row">${EMOJIS.map((e,i)=>`<button type="button" class="emoji-btn ${i===0?'on':''}" data-action="pick-icon" data-val="${e}">${e}</button>`).join('')}</div><input type="hidden" id="nlIcon" value="🛒"></div>
       <div class="err" id="formError">${icon('alert',15)}<span></span></div>
       <button type="submit" class="btn primary block">Создать список</button>
     </form>`;
 }
 function sheetRenameList(l){
-  return `<div class="s-title">${icon('pencil',19)} Переименовать</div>
+  return `<div class="s-title">${icon('pencil',19)} Список</div>
     <form data-form="rename-list" novalidate><input type="hidden" id="rlId" value="${l.id}">
-      <div class="field"><input class="inp" id="rlName" maxlength="40" value="${esc(l.name)}"></div>
+      <div class="field"><label class="lbl" for="rlName">Название</label><input class="inp" id="rlName" maxlength="40" value="${esc(l.name)}"></div>
+      <div class="field"><span class="lbl">Магазин</span>${storeSelect('rlStore',l.storeId||'')}</div>
       <div class="err" id="formError">${icon('alert',15)}<span></span></div>
       <button type="submit" class="btn primary block">Сохранить</button></form>`;
 }
 function sheetItem(item){
   const edit = !!item;
-  const it = item || {name:'', qty:1, unit:'шт', category:(CATS[0]?CATS[0].id:'grocery'), comment:'', price:''};
+  const it = item || {name:'', qty:1, unit:'шт', category:(CATS[0]?CATS[0].id:'produce'), comment:''};
   const fav = edit ? favExists(it.name, it.unit) : false;
   return `<div class="s-title">${icon(edit?'pencil':'plus',20)} ${edit?'Товар':'Новый товар'}<span class="grow"></span><button type="button" class="icon-btn" data-action="close-sheet" aria-label="Закрыть">${icon('x',18)}</button></div>
   <form data-form="item" id="itemForm" novalidate>
@@ -2084,8 +2182,6 @@ function sheetItem(item){
       <div class="unit-row hscroll">${UNITS.map(u=>`<button type="button" class="unit-chip ${it.unit===u?'on':''}" data-action="unit-pick" data-val="${u}">${esc(UNIT_LABEL[u])}</button>`).join('')}</div></div>
     <div class="field"><span class="lbl">Категория</span>
       <div class="cat-grid" id="catGrid">${CATS.map(c=>`<button type="button" class="cat-chip tone-${c.tone||'slate'} ${it.category===c.id?'on':''}" data-val="${c.id}" data-action="cat-pick">${c.emoji} ${esc(catShort(c))}</button>`).join('')}</div></div>
-    <div class="field"><label class="lbl" for="itemPrice">Цена за это количество (≈)</label>
-      <div class="inp-wrap"><input class="inp" id="itemPrice" inputmode="decimal" placeholder="0" value="${it.price||''}"><span class="suffix" style="right:14px;font-weight:800;color:var(--ink-3)">${esc(prefs.currency)}</span></div></div>
     <div class="field"><label class="lbl" for="itemComment">Комментарий</label><textarea class="ta" id="itemComment" maxlength="140" placeholder="Например: без сахара, фирменный…">${esc(it.comment||'')}</textarea></div>
     <div class="star-row ${fav?'on':''}" id="starRow" data-action="fav-toggle-sheet" role="button"><span class="st-ic">${icon('star',21,fav?'fill':'')}</span><b>В избранное</b><span>быстрое добавление в один тап</span></div>
     <div class="err" id="formError" style="margin-top:12px">${icon('alert',15)}<span></span></div>
@@ -2118,29 +2214,28 @@ function sheetFavorites(){
   const rows = S.favorites.length ? S.favorites.map(f=>{
     const c = catOf(f.category);
     return `<div class="fav-row tone-${c.tone||'slate'}"><span class="cat-ico">${c.emoji}</span>
-    <span class="f-txt"><b>${esc(f.name)}</b><span>${fmtQty(f.qty)} ${esc(unitLabel(f.unit))}${f.price?' · ≈ '+money(f.price):''}</span></span>
+    <span class="f-txt"><b>${esc(f.name)}</b><span>${fmtQty(f.qty)} ${esc(unitLabel(f.unit))}</span></span>
     <button type="button" class="btn soft sm" data-action="fav-add" data-id="${f.id}">${icon('plus',15)} В список</button>
     <button type="button" class="icon-btn" data-action="fav-remove" data-id="${f.id}" aria-label="Убрать из избранного">${icon('trash',17)}</button></div>`;
   }).join('') : `<div class="empty" style="padding:24px 10px"><div class="empty-art" style="font-size:40px">⭐</div><h3 style="font-size:15px">Избранного пока нет</h3><p style="margin-bottom:0">Откройте товар и включите звёздочку — добавление станет в один тап.</p></div>`;
   return `<div class="s-title">${icon('star',20,'fill')} Избранные товары</div>${rows}`;
 }
 function sheetHistory(h){
+  const st = h.storeId?storeById(h.storeId):null;
   const rows = h.items.map(i=>{
     const c = catOf(i.category);
     return `<div class="fav-row tone-${c.tone||'slate'}"><span class="cat-ico">${c.emoji}</span>
-    <span class="f-txt"><b style="text-decoration:line-through;text-decoration-color:var(--ink-3)">${esc(i.name)}</b><span>${fmtQty(i.qty)} ${esc(unitLabel(i.unit))} · ${esc(i.byName||'')}${i.checkedAt?' · '+timeHM(i.checkedAt):''}</span></span>
-    <b style="font-variant-numeric:tabular-nums;font-size:14px">${i.price?money(i.price):''}</b></div>`;
+    <span class="f-txt"><b>${esc(i.name)}</b><span>${fmtQty(i.qty)} ${esc(unitLabel(i.unit))} · ${esc(i.byName||'')}${i.checkedAt?' · '+timeHM(i.checkedAt):''}</span></span></div>`;
   }).join('');
-  return `<div class="s-title">${icon('receipt',20)} Чек · ${dateLabel(h.completedAt)}, ${timeHM(h.completedAt)}</div>
-    <div style="font-weight:800;font-size:15px;margin-bottom:8px">${esc(h.listIcon||'🛒')} ${esc(h.listName)}</div>${rows}
-    <div class="r-total" style="margin-top:12px"><span>ИТОГО · ${h.count} шт</span><b>≈ ${money(h.total)}</b></div>
+  return `<div class="s-title">${st?storeLogo(st.id,26):icon('receipt',20)} ${dateLabel(h.completedAt)} — ${esc(h.storeName||h.listName)}</div>
+    <div style="font-size:12.5px;color:var(--ink-3);font-weight:700;margin-bottom:10px">${timeHM(h.completedAt)} · ${h.count} ${plural(h.count,'товар','товара','товаров')}</div>${rows}
     <div class="s-actions"><button type="button" class="btn primary" data-action="repeat-history" data-id="${h.id}">${icon('refresh',17)} Повторить закупку</button></div>`;
 }
 function sheetRepeat(h){
   const cur = curList();
-  return `<div class="s-title">${icon('refresh',20)} Повторить «${esc(h.listName)}»</div>
-    <p style="font-size:13.5px;color:var(--ink-2);font-weight:600;margin-bottom:14px">${h.items.length} ${plural(h.items.length,'товар','товара','товаров')} на ≈ ${money(h.total)} — добавить без отметок, цены сохранятся.</p>
-    <button type="button" class="choice-card" data-action="repeat-to-current" data-id="${h.id}"><span class="c-ic" style="background:var(--green-soft)">${esc(cur?cur.icon:'🛒')}</span><span><b>В текущий список</b><span>«${esc(cur?cur.name:'—')}»</span></span>${icon('chevr',17)}</button>
+  return `<div class="s-title">${icon('refresh',20)} Повторить «${esc(h.storeName||h.listName)}»</div>
+    <p style="font-size:13.5px;color:var(--ink-2);font-weight:600;margin-bottom:14px">${h.items.length} ${plural(h.items.length,'товар','товара','товаров')} — добавить без отметок, отредактируйте и снова запустите.</p>
+    <button type="button" class="choice-card" data-action="repeat-to-current" data-id="${h.id}"><span class="c-ic" style="background:var(--green-soft)">${cur&&cur.storeId?storeLogo(cur.storeId,30):esc(cur?cur.icon:'🛒')}</span><span><b>В текущий список</b><span>«${esc(cur?cur.name:'—')}»</span></span>${icon('chevr',17)}</button>
     <button type="button" class="choice-card" data-action="repeat-to-new" data-id="${h.id}"><span class="c-ic" style="background:var(--berry-soft)">${icon('folder',24)}</span><span><b>В новый список</b><span>«${esc(h.listName)} · повтор»</span></span>${icon('chevr',17)}</button>`;
 }
 function sheetProfile(){
@@ -2198,7 +2293,7 @@ function render(){
   let html = '';
   if (st === 'auth') html = screenAuth();
   else if (st === 'group') html = screenGroup();
-  else html = UI.tab==='list' ? screenList() : UI.tab==='shop' ? screenShop() : UI.tab==='history' ? screenHistory() : screenMore();
+  else html = UI.tab==='list' ? screenList() : UI.tab==='shop' ? screenShop() : UI.tab==='stores' ? screenStores() : UI.tab==='history' ? screenHistory() : screenMore();
   sc.innerHTML = html;
   sc.dataset.view = nowKey; sc.dataset.tab = UI.tab;
   sc.scrollTop = scrollTop;
@@ -2212,10 +2307,19 @@ function render(){
   document.title = (unread ? `(${unread}) ` : '') + 'Наши покупки';
   if (UI.tab !== 'shop' || st !== 'main') closeCelebrate();
 }
+let migrating = false;
 function onSnap(s){
   const prevG = UI.lastGroupId;
   S = s;
-  CATS = (s.group && Array.isArray(s.group.cats) && s.group.cats.length) ? s.group.cats.map(c=>({...c})) : DEFAULT_CATS.map(c=>({...c}));
+  const legacy = s.group && Array.isArray(s.group.cats) && s.group.cats.some(c=>LEGACY_IDS.includes(c.id));
+  CATS = (s.group && Array.isArray(s.group.cats) && s.group.cats.length && !legacy) ? s.group.cats.map(c=>({...c})) : DEFAULT_CATS.map(c=>({...c}));
+  if (legacy && !migrating && store){
+    const flag = 'np.migrated.'+s.group.id;
+    if (!localStorage.getItem(flag)){
+      localStorage.setItem(flag,'1'); migrating = true;
+      store.migrateLegacy().catch(e=>console.warn(e)).finally(()=>{ migrating=false; });
+    }
+  }
   if (UI.catFilter!=='all' && !CATS.some(c=>c.id===UI.catFilter)) UI.catFilter='all';
   if (s.group){
     if (!s.lists.some(l=>l.id===UI.listId)){ UI.listId = s.lists[0] ? s.lists[0].id : null; UI.prevPos = {}; UI.catFilter='all'; UI.search=''; }
@@ -2242,9 +2346,6 @@ function parseVoice(t){
   const nw = {'один':1,'одна':1,'одну':1,'два':2,'две':2,'три':3,'четыре':4,'пять':5,'шесть':6,'семь':7,'восемь':8,'девять':9,'десять':10,'полтора':1.5,'полторы':1.5,'пол':0.5};
   s = s.replace(/(^|\s)(один|одна|одну|два|две|три|четыре|пять|шесть|семь|восемь|девять|десять|полтора|полторы|пол)(?=\s)/g, (m,p)=>p+nw[m.trim()]+' ');
   s = s.replace(/\s+/g,' ');
-  let price = null;
-  const pm = s.match(/(?:^|\s)(?:за\s+|по\s+)?(\d+(?:[.,]\d+)?)\s*(?:руб[а-яё]*|₽)(?=\s|$)/);
-  if (pm){ price = parseFloat(pm[1].replace(',','.')); s = s.replace(pm[0],' '); }
   const unitRes = [
     [/(?:^|\s)(килограмм[а-яё]*|кг)(?=\s|$)/,'кг'], [/(?:^|\s)(грамм[а-яё]*|гр|г)(?=\s|$)/,'г'],
     [/(?:^|\s)(литр[а-яё]*|л)(?=\s|$)/,'л'], [/(?:^|\s)(миллилитр[а-яё]*|мл)(?=\s|$)/,'мл'],
@@ -2259,15 +2360,14 @@ function parseVoice(t){
   if (qm){ qty = parseFloat(qm[1].replace(',','.')); s = s.replace(qm[0],' '); }
   let name = s.replace(/\s+/g,' ').trim();
   if (name) name = name.charAt(0).toUpperCase() + name.slice(1);
-  return {name, qty, unit, price};
+  return {name, qty, unit};
 }
 function applyParsed(p){
   const set = (id,v)=>{ const el = document.getElementById(id); if (el && v!=null && v!=='') el.value = v; };
   if (p.name) set('itemName', p.name);
   if (p.qty) set('itemQty', fmtQty(p.qty).replace(/\s/g,''));
-  if (p.price) set('itemPrice', p.price);
   if (p.unit) setUnit(p.unit);
-  if (p.name) setCat(guessCategory(p.name), true);
+  if (p.name) setCat(guessCategory(p.name,'produce'), true);
   updateSuggest('');
 }
 function toggleVoice(){
@@ -2278,7 +2378,7 @@ function toggleVoice(){
     recog.lang = 'ru-RU'; recog.interimResults = false; recog.maxAlternatives = 1;
     listening = true;
     $('#micBtn').classList.add('listening');
-    $('#voiceHint').textContent = 'Слушаю… скажите «молоко 2 литра 90 рублей»';
+    $('#voiceHint').textContent = 'Слушаю… скажите «молоко 2 литра»';
     recog.onresult = e=>{
       const t = e.results[0][0].transcript;
       const p = parseVoice(t);
@@ -2300,17 +2400,17 @@ function buildSuggestions(q){
   q = q.trim().toLowerCase();
   if (q.length < 2) return [];
   const out = [], seen = new Set();
-  const push = (n,qq,u,c,p,src)=>{
+  const push = (n,qq,u,c,src)=>{
     const k = n.toLowerCase();
     if (seen.has(k)) return; seen.add(k);
-    out.push({n,q:qq,u,c,p,src});
+    out.push({n,q:qq,u,c,src});
   };
-  S.favorites.forEach(f=>{ if (f.name.toLowerCase().includes(q)) push(f.name,f.qty,f.unit,f.category,f.price,'★'); });
-  CATALOG.forEach(c=>{ if (c.n.toLowerCase().includes(q)) push(c.n,c.q,c.u,c.c,c.p,''); });
+  S.favorites.forEach(f=>{ if (f.name.toLowerCase().includes(q)) push(f.name,f.qty,f.unit,f.category,'★'); });
+  CATALOG.forEach(c=>{ if (c.n.toLowerCase().includes(q)) push(c.n,c.q,c.u,c.c,''); });
   const past = new Map();
   S.items.forEach(i=>past.set(i.name.toLowerCase(), i));
   S.history.forEach(h=>h.items.forEach(i=>{ if (!past.has(i.name.toLowerCase())) past.set(i.name.toLowerCase(), i); }));
-  past.forEach(i=>{ if (i.name.toLowerCase().includes(q)) push(i.name,i.qty,i.unit,i.category,i.price,'↺'); });
+  past.forEach(i=>{ if (i.name.toLowerCase().includes(q)) push(i.name,i.qty,i.unit,i.category,'↺'); });
   return out.slice(0,6);
 }
 function updateSuggest(q){
@@ -2319,7 +2419,7 @@ function updateSuggest(q){
   if (!SugCache.length){ box.classList.remove('show'); box.innerHTML=''; return; }
   box.innerHTML = SugCache.map((s,ix)=>{
     const c = catOf(s.c);
-    return `<button type="button" class="sug-row tone-${c.tone||'slate'}" data-action="suggestion-pick" data-idx="${ix}"><span class="se">${c.emoji}</span>${esc(s.n)}${s.src?` <small style="margin-left:4px">${s.src}</small>`:''}<small>${fmtQty(s.q)} ${esc(unitLabel(s.u))}${s.p?' · '+money(s.p):''}</small></button>`;
+    return `<button type="button" class="sug-row tone-${c.tone||'slate'}" data-action="suggestion-pick" data-idx="${ix}"><span class="se">${c.emoji}</span>${esc(s.n)}${s.src?` <small style="margin-left:4px">${s.src}</small>`:''}<small>${fmtQty(s.q)} ${esc(unitLabel(s.u))}</small></button>`;
   }).join('');
   box.classList.add('show');
 }
@@ -2385,7 +2485,7 @@ async function doComplete(){
     if (!res){ toast('Сначала отметьте товары в корзине', {ic:'info', warn:true}); return; }
     Sound.play('done'); rain(64); vibrate([20,40,20]);
     UI.tab = 'history'; UI.prevPos = {};
-    toast(`Чек сохранён: ${res.count} тов. на ${money(res.total)}`, {ic:'receipt', action:'Отменить', dur:6500,
+    toast(`Чек сохранён: ${res.count} тов.`, {ic:'receipt', action:'Отменить', dur:6500,
       onAction: async ()=>{ try{ await store.undoComplete(res.historyId, res.items); UI.tab='list'; toast('Покупки возвращены в список', {ic:'undo'}); }catch(e){ toastErr(e.message); } }});
     scheduleRender();
   }catch(e){ toastErr(e.message); }
@@ -2398,7 +2498,7 @@ async function syncWake(){
   } else if (wakeLock){ try{ await wakeLock.release(); }catch(e){} wakeLock = null; }
 }
 function exportData(){
-  const data = {app:'Наши покупки', version:1, exportedAt:new Date().toISOString(),
+  const data = {app:'Наши покупки', version:2, exportedAt:new Date().toISOString(),
     group:{name:S.group.name, code:S.group.code}, members:S.members.map(m=>({name:m.name, role:m.role})),
     lists:S.lists.map(l=>({...l, items:S.items.filter(i=>i.listId===l.id)})),
     favorites:S.favorites, history:S.history};
@@ -2413,10 +2513,10 @@ function exportData(){
 function shareListText(){
   const l = curList(); if (!l){ toastErr('Список не выбран'); return; }
   const its = S.items.filter(i=>i.listId===l.id);
-  const lines = its.filter(i=>!i.checked).map(i=>`☐ ${i.name} — ${fmtQty(i.qty)} ${unitLabel(i.unit)}${i.price?' (≈ '+money(i.price)+')':''}`);
+  const lines = its.filter(i=>!i.checked).map(i=>`☐ ${i.name} — ${fmtQty(i.qty)} ${unitLabel(i.unit)}`);
   const done = its.filter(i=>i.checked).map(i=>`✅ ${i.name} — ${fmtQty(i.qty)} ${unitLabel(i.unit)}`);
-  const total = round2(its.reduce((s,i)=>s+(i.price||0),0));
-  const text = `${l.icon} ${l.name} · Наши покупки\n\n${lines.join('\n')||'— всё куплено —'}${done.length?'\n\nУже в корзине:\n'+done.join('\n'):''}${total?`\n\nИтого ≈ ${money(total)}`:''}`;
+  const st = l.storeId?storeById(l.storeId):null;
+  const text = `${st?st.name+' · ':''}${l.name} · Наши покупки\n\n${lines.join('\n')||'— всё куплено —'}${done.length?'\n\nУже в корзине:\n'+done.join('\n'):''}`;
   shareText(l.name, text);
 }
 function refreshMembersSheet(){ if ($('#sheetRoot .sheet')) openSheet(sheetMembers()); }
@@ -2429,7 +2529,7 @@ function cloudFail(msg){
   $('#screen').innerHTML = `<div class="empty" style="padding-top:60px">
     <div class="empty-art" style="font-size:42px">📡</div>
     <h3>Облако не отвечает</h3>
-    <p>${esc(msg||'Firebase не загрузился за 9 секунд. Возможно, сеть блокирует gstatic.com. Ваши данные в облаке сохранены.')}</p>
+    <p>${esc(msg||'Firebase не загрузился за 9 секунд. Возможно, сеть блокирует gstatic.com. Данные в облаке сохранены.')}</p>
     <div class="empty-btns">
       <button type="button" class="btn primary" onclick="location.reload()">Повторить подключение</button>
       <button type="button" class="btn ghost" onclick="localStorage.setItem('np.forceLocal','1');location.reload()">Открыть локально (без синхронизации)</button>
@@ -2438,6 +2538,15 @@ function cloudFail(msg){
 const ACTIONS = {
   'go-tab': d => { UI.tab = d.tab; UI.prevPos = {}; if (d.tab!=='shop') closeCelebrate(); scheduleRender(); syncWake(); Sound.play('tap'); },
   'go-list': d => { UI.listId = d.id; UI.tab = 'list'; UI.prevPos = {}; UI.catFilter='all'; UI.search=''; scheduleRender(); },
+  'open-store': async d => {
+    const s = storeById(d.id); if (!s) return;
+    let l = S.lists.find(x=>x.storeId===s.id);
+    if (!l){
+      try{ l = await store.createList(s.name, s.kind==='pharmacy'?'💊':'🛒', s.id); }catch(e){ toastErr(e.message); return; }
+    }
+    UI.listId = l.id; UI.tab='list'; UI.prevPos={}; UI.catFilter='all'; UI.search='';
+    scheduleRender(); Sound.play('tap');
+  },
   'go-register': ()=>{ UI.authView='register'; scheduleRender(); },
   'go-login': ()=>{ UI.authView='login'; scheduleRender(); },
   'go-welcome': ()=>{ UI.authView='welcome'; scheduleRender(); },
@@ -2491,7 +2600,7 @@ const ACTIONS = {
   'toggle-cart': ()=>{ UI.cartCollapsed = !UI.cartCollapsed; scheduleRender(); },
   'fav-quick': async d => {
     const f = S.favorites.find(x=>x.id===d.id); if (!f || !curList()) return;
-    try{ await store.addItem({listId:UI.listId, name:f.name, qty:f.qty, unit:f.unit, category:f.category, price:f.price, comment:''}); Sound.play('add'); vibrate(8); toast(`${f.name} → в списке`, {ic:'zap', dur:2400}); }catch(e){ toastErr(e.message); }
+    try{ await store.addItem({listId:UI.listId, name:f.name, qty:f.qty, unit:f.unit, category:f.category, comment:''}); Sound.play('add'); vibrate(8); toast(`${f.name} → в списке`, {ic:'zap', dur:2400}); }catch(e){ toastErr(e.message); }
   },
   'seed-starter': async ()=>{
     if (!curList()) return;
@@ -2499,7 +2608,7 @@ const ACTIONS = {
     try{
       for (const n of picks){
         const c = CATALOG.find(x=>x.n===n);
-        await store.addItem({listId:UI.listId, name:c.n, qty:c.q, unit:c.u, category:CATS.some(k=>k.id===c.c)?c.c:(CATS[0]?CATS[0].id:'grocery'), price:c.p, comment:''});
+        await store.addItem({listId:UI.listId, name:c.n, qty:c.q, unit:c.u, category:CATS.some(k=>k.id===c.c)?c.c:(CATS[0]?CATS[0].id:'produce'), comment:''});
       }
       Sound.play('add'); toast('Стартовый набор добавлен — отредактируйте под свою семью', {ic:'zap', dur:4200});
     }catch(e){ toastErr(e.message); }
@@ -2507,7 +2616,7 @@ const ACTIONS = {
   'open-favorites': ()=>openSheet(sheetFavorites()),
   'fav-add': async d => {
     const f = S.favorites.find(x=>x.id===d.id); if (!f || !curList()) return;
-    try{ await store.addItem({listId:UI.listId, name:f.name, qty:f.qty, unit:f.unit, category:f.category, price:f.price, comment:''}); Sound.play('add'); toast(`${f.name} → в списке «${curList().name}»`, {ic:'zap'}); }catch(e){ toastErr(e.message); }
+    try{ await store.addItem({listId:UI.listId, name:f.name, qty:f.qty, unit:f.unit, category:f.category, comment:''}); Sound.play('add'); toast(`${f.name} → в списке «${curList().name}»`, {ic:'zap'}); }catch(e){ toastErr(e.message); }
   },
   'fav-remove': async d => { try{ await store.removeFavorite(d.id); refreshFavSheet(); }catch(e){ toastErr(e.message); } },
   'toggle-search': ()=>{ UI.searchOpen = !UI.searchOpen; if (!UI.searchOpen) UI.search=''; scheduleRender(); if (UI.searchOpen) setTimeout(()=>{ const i=$('#searchInput'); if (i) i.focus(); }, 60); },
@@ -2517,8 +2626,8 @@ const ACTIONS = {
   'suggestion-pick': d => {
     const s = SugCache[+d.idx]; if (!s) return;
     const set = (id,v)=>{ const el=document.getElementById(id); if (el) el.value=v; };
-    set('itemName', s.n); set('itemQty', fmtQty(s.q).replace(/\s/g,'')); if (s.p) set('itemPrice', s.p);
-    setUnit(s.u); setCat(CATS.some(c=>c.id===s.c)?s.c:(CATS[0]?CATS[0].id:'grocery'), true); updateSuggest(''); Sound.play('tap');
+    set('itemName', s.n); set('itemQty', fmtQty(s.q).replace(/\s/g,''));
+    setUnit(s.u); setCat(CATS.some(c=>c.id===s.c)?s.c:(CATS[0]?CATS[0].id:'produce'), true); updateSuggest(''); Sound.play('tap');
     const q = $('#itemQty'); if (q && !isTouch) q.focus();
   },
   'qty-minus': ()=>stepQty(-1), 'qty-plus': ()=>stepQty(1),
@@ -2639,8 +2748,7 @@ const FORMS = {
     const name = $('#itemName').value.trim();
     if (!name){ formError('Введите название товара'); $('#itemName').focus(); return; }
     const qty = round2(clamp(parseFloat(String($('#itemQty').value).replace(',','.')) || 1, 0.1, 9999));
-    const price = round2(clamp(parseFloat(String($('#itemPrice').value).replace(',','.')) || 0, 0, 1e6));
-    const fields = {listId:UI.listId, name, qty, unit:$('#itemUnit').value, category:$('#itemCat').value, comment:$('#itemComment').value.trim(), price};
+    const fields = {listId:UI.listId, name, qty, unit:$('#itemUnit').value, category:$('#itemCat').value, comment:$('#itemComment').value.trim()};
     const favOn = $('#itemFav').value === '1';
     try{
       if (mode === 'edit'){
@@ -2652,7 +2760,7 @@ const FORMS = {
         await store.setFavorite(fields, favOn);
         Sound.play('add'); vibrate(8);
         if (submitter && submitter.dataset.more === '1'){
-          $('#itemName').value=''; $('#itemComment').value=''; $('#itemPrice').value='';
+          $('#itemName').value=''; $('#itemComment').value='';
           $('#itemFav').value='0'; const sr=$('#starRow'); sr.classList.remove('on'); sr.querySelector('.st-ic').innerHTML=icon('star',21);
           const grid = $('#catGrid'); if (grid) delete grid.dataset.manual;
           updateSuggest(''); $('#itemName').focus();
@@ -2666,15 +2774,17 @@ const FORMS = {
   'new-list': async ()=>{
     const name = $('#nlName').value.trim();
     if (!name){ formError('Введите название списка'); return; }
+    const storeId = $('#nlStore') ? $('#nlStore').value : '';
     try{
-      const l = await store.createList(name, $('#nlIcon').value);
+      const l = await store.createList(name, $('#nlIcon').value, storeId||null);
       UI.listId = l.id; UI.tab='list'; UI.prevPos={}; UI.catFilter='all'; UI.search='';
       closeSheet(); Sound.play('add'); toast(`Список «${name}» создан`, {ic:'folder'});
       scheduleRender();
     }catch(e){ formError(e.message); }
   },
   'rename-list': async ()=>{
-    try{ await store.renameList($('#rlId').value, $('#rlName').value); closeSheet(); toast('Переименовано', {ic:'pencil', dur:2200}); }
+    const storeId = $('#rlStore') ? $('#rlStore').value : undefined;
+    try{ await store.renameList($('#rlId').value, $('#rlName').value, storeId); closeSheet(); toast('Список обновлён', {ic:'pencil', dur:2200}); }
     catch(e){ formError(e.message); }
   },
   'profile': async ()=>{
@@ -2705,7 +2815,7 @@ const INPUTS = {
   'item-name': el => {
     updateSuggest(el.value);
     const grid = $('#catGrid');
-    if (grid && grid.dataset.manual !== '1' && el.value.trim().length >= 3) setCat(guessCategory(el.value), false);
+    if (grid && grid.dataset.manual !== '1' && el.value.trim().length >= 3) setCat(guessCategory(el.value,'produce'), false);
   },
   'gCode': el => {
     const raw = el.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
@@ -2739,11 +2849,6 @@ function bindGlobal(){
   document.addEventListener('input', e=>{
     const el = e.target.closest('[data-input]');
     if (el && INPUTS[el.dataset.input]) INPUTS[el.dataset.input](el);
-  });
-  document.addEventListener('change', e=>{
-    const el = e.target.closest('[data-change]');
-    if (!el) return;
-    if (el.dataset.change === 'currency'){ prefs.currency = el.value; savePrefs(); scheduleRender(); Sound.play('tap'); }
   });
   document.addEventListener('keydown', e=>{
     if (e.key === 'Escape'){
@@ -2783,7 +2888,7 @@ function fatal(msg){
         ]);
       }catch(e){
         console.warn('cloud init failed', e);
-        cloudFail(e && e.message==='cloud-timeout' ? 'Firebase не ответил за 9 секунд. Похоже, сеть блокирует gstatic.com. данные в облаке сохранены — попробуйте другую сеть или откройте локально.' : ('Не удалось подключиться: ' + (e && e.message ? e.message : 'ошибка сети')));
+        cloudFail(e && e.message==='cloud-timeout' ? 'Firebase не ответил за 9 секунд. Похоже, сеть блокирует gstatic.com. Данные в облаке сохранены — попробуйте другую сеть или откройте локально.' : ('Не удалось подключиться: ' + (e && e.message ? e.message : 'ошибка сети')));
         return;
       }
     } else {
