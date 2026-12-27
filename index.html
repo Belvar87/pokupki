@@ -691,9 +691,25 @@ function storeLogo(id, size=40){
   const s = storeById(id);
   const r = Math.round(size*.28);
   if (!s) return `<span class="l-emoji" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.5)}px">🛒</span>`;
-  const badge = storeBadge(s, size);
+  const badge = `<svg width="100%" height="100%" viewBox="0 0 48 48" aria-hidden="true">
+    <rect width="48" height="48" rx="13" fill="${s.bg}"/>
+    <text x="24" y="${s.g==='+'?30:31}" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="${s.g.length>1?15:(s.g==='+'?26:24)}" fill="${s.fg}">${esc(s.g)}</text>
+  </svg>`;
+  if (s.id==='globus') {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" style="flex:none" aria-hidden="true">
+      <rect width="32" height="32" rx="8" fill="#005CA9"/>
+      <text x="16" y="22" text-anchor="middle" font-family="Arial" font-weight="800" font-size="14" fill="#FFD200">G</text>
+    </svg>`;
+  }
+  if (s.id==='magnitap') {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" style="flex:none" aria-hidden="true">
+      <rect width="32" height="32" rx="8" fill="#009BBD"/>
+      <path d="M13.39 9.04v4.36H9.05v5.22h4.34v4.34h5.22v-4.34h4.34v-5.22h-4.34V9.04h-5.22z" fill="white"/>
+    </svg>`;
+  }
   if (!s.logo) return `<span class="slogo" style="width:${size}px;height:${size}px;border-radius:${r}px"><span class="fb" style="display:flex">${badge}</span></span>`;
   return `<span class="slogo" style="width:${size}px;height:${size}px;border-radius:${r}px"><img src="${s.logo}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('err')"><span class="fb">${badge}</span></span>`;
+}
 }
 const IC = {
   plus:'<path d="M12 5v14M5 12h14"/>',
