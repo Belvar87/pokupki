@@ -2221,6 +2221,8 @@ const QUICK_PRESETS = [
   {name:'Сыр 300г', qty:300, unit:'г', category:'dairy'}
 ];
 function sheetItem(item){
+  const presets = !edit ? `<div class="quick-presets">${QUICK_PRESETS.map((p,i)=>`<button type="button" class="preset-chip" data-action="apply-preset" data-idx="${i}">${esc(p.name)}</button>`).join('')}</div>` : '';
+  return `<div class="s-title">...` + presets + `<form data-form="item"...`;
   const edit = !!item;
   const it = item || {name:'', qty:1, unit:'шт', category:(CATS[0]?CATS[0].id:'produce'), comment:''};
   const fav = edit ? favExists(it.name, it.unit) : false;
